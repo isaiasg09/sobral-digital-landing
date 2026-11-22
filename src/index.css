@@ -2,6 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
+
+
 @layer base {
   :root {
     --color-obsidian: 9 9 11;
@@ -43,7 +45,7 @@
   -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 25%, black 35%, transparent 100%);
 }
 
-/* Continuous flowing light shimmer across headline text (#FAFAFA -> #6366F1 -> #10B981 -> #FAFAFA) */
+/* Continuous flowing light shimmer across headline text (#FAFaF1 -> #6366F1 -> #10B981 -> #FAFAFA) */
 @keyframes textShimmerFlow {
   0% {
     background-position: 0% 50%;
