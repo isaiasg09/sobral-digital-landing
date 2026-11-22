@@ -141,6 +141,20 @@ export function Footer({ onNavigateView }) {
           <p>
             &copy; {currentYear} {brand.fullTitle}. {footer.rightsReserved}
           </p>
+          <nav aria-label="Links legais" className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <a
+              href="/privacidade.html"
+              className="hover:text-fg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-glow rounded"
+            >
+              Política de Privacidade
+            </a>
+            <a
+              href="/termos-de-servico.html"
+              className="hover:text-fg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-glow rounded"
+            >
+              Termos de Serviço
+            </a>
+          </nav>
         </div>
       </div>
     </footer>
