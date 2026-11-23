@@ -27,33 +27,11 @@ export function App() {
     }
   }, []);
 
-  // Motion.dev View Transitions with Blur-Reveal & Spring Physics
+  const ease = [0.22, 1, 0.36, 1];
   const viewMotionVariants = {
-    initial: {
-      opacity: 0,
-      y: prefersReducedMotion ? 0 : 20,
-      filter: prefersReducedMotion ? 'none' : 'blur(8px)'
-    },
-    animate: {
-      opacity: 1,
-      y: 0,
-      filter: 'blur(0px)',
-      transition: {
-        type: 'spring',
-        stiffness: 170,
-        damping: 22,
-        mass: 0.7
-      }
-    },
-    exit: {
-      opacity: 0,
-      y: prefersReducedMotion ? 0 : -14,
-      filter: prefersReducedMotion ? 'none' : 'blur(6px)',
-      transition: {
-        duration: 0.22,
-        ease: [0.22, 1, 0.36, 1]
-      }
-    }
+    initial: { opacity: 0, y: prefersReducedMotion ? 0 : 8 },
+    animate: { opacity: 1, y: 0, transition: { duration: 0.35, ease } },
+    exit: { opacity: 0, transition: { duration: 0.15, ease } }
   };
 
   return (
@@ -61,47 +39,27 @@ export function App() {
       {/* Skip to Main Content for Keyboard Accessibility */}
       <a
         href="#conteudo-principal"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:px-4 focus:py-2 focus:bg-indigo-deep focus:text-fg focus:outline-none focus:ring-2 focus:ring-emerald-glow"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-[10px] focus:px-4 focus:py-2 focus:bg-surface-elevated focus:text-fg focus:outline-none focus:ring-2 focus:ring-accent"
       >
         {nav.skipToContent}
       </a>
 
-      {/* Fixed Architectural Grid Background */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0 bg-architectural-grid"
-      />
-
-      {/* Multi-Page / View Studio Navigation Header */}
-      <header className="fixed top-2 sm:top-3 left-0 right-0 z-30 px-3 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
+      <header className="fixed top-0 left-0 right-0 z-30 bg-obsidian/85 backdrop-blur-md border-b border-hairline/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <nav
-            aria-label="Navegação Principal do Estúdio"
-            className="flex items-center justify-between gap-2 rounded-full px-3 sm:px-6 py-2 sm:py-2.5 backdrop-blur-xl bg-surface/90 border border-hairline/15 shadow-inner-glint"
+            aria-label="Navegação principal"
+            className="flex items-center justify-between gap-4 h-16"
           >
-            {/* Brand Logo */}
             <button
               type="button"
               onClick={() => handleNavigateView('home')}
-              className="inline-flex items-center gap-2 sm:gap-2.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-glow rounded-full cursor-pointer shrink-0"
+              className="inline-flex items-center gap-3 rounded-[10px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer shrink-0"
             >
-              <InteractiveLogo size={30} interactive={true} />
-              <div>
-                <span className="block font-display font-bold text-sm sm:text-base text-fg tracking-tight leading-none">
-                  {brand.name}
-                </span>
-                <span className="hidden xl:block font-mono text-[10px] text-fg-subtle mt-0.5">
-                  {brand.tagline}
-                </span>
-              </div>
+              <InteractiveLogo size={28} />
+              <span className="text-base font-medium text-fg leading-none">{brand.name}</span>
             </button>
 
-            {/* Desktop Switcher Tabs */}
-            <div
-              role="tablist"
-              aria-label="Áreas do Estúdio"
-              className="hidden md:flex items-center justify-center gap-1 p-1 rounded-full bg-obsidian/80 border border-hairline/10"
-            >
+            <div role="tablist" aria-label="Áreas do site" className="hidden md:flex items-center gap-1">
               {nav.views.map((view) => {
                 const isCurrent = activeView === view.id;
                 return (
@@ -111,9 +69,9 @@ export function App() {
                     type="button"
                     aria-selected={isCurrent}
                     onClick={() => handleNavigateView(view.id)}
-                    className={`rounded-full px-4 py-1.5 text-xs font-semibold whitespace-nowrap transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-glow ${
+                    className={`h-9 px-3 rounded-[10px] text-sm whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                       isCurrent
-                        ? 'bg-indigo-deep text-fg shadow-indigo-aura border border-indigo-glow/50'
+                        ? 'bg-surface-elevated text-fg shadow-inner-glint'
                         : 'text-fg-muted hover:text-fg'
                     }`}
                   >
@@ -123,27 +81,15 @@ export function App() {
               })}
             </div>
 
-            {/* Desktop WhatsApp CTA */}
-            <a
-              href={buildWhatsAppUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden md:inline-flex items-center gap-2 rounded-full px-4 py-2 bg-surface-elevated hover:bg-emerald-deep text-fg text-xs font-semibold border border-emerald-glow/40 shadow-emerald-aura transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-glow shrink-0"
-            >
-              <MessageCircle className="w-3.5 h-3.5 text-emerald-glow" />
-              <span>{nav.ctaLabel}</span>
-            </a>
-
-            {/* Mobile Right Controls (Compact CTA + Menu Toggle - Zero Scrollbar) */}
-            <div className="flex md:hidden items-center gap-2">
+            <div className="flex items-center gap-2">
               <a
                 href={buildWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 bg-emerald-deep text-fg text-xs font-semibold border border-emerald-glow/40 shrink-0"
+                className="hidden sm:inline-flex items-center gap-2 h-9 px-4 rounded-[10px] bg-accent hover:bg-accent-strong text-accent-ink text-sm font-medium shadow-inner-glint transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian shrink-0"
               >
-                <MessageCircle className="w-3.5 h-3.5" />
-                <span>Diagnóstico</span>
+                <MessageCircle className="w-4 h-4" strokeWidth={1.5} />
+                <span>{nav.ctaLabel}</span>
               </a>
 
               <button
@@ -151,26 +97,25 @@ export function App() {
                 aria-label={mobileMenuOpen ? 'Fechar menu' : 'Abrir menu'}
                 aria-expanded={mobileMenuOpen}
                 onClick={() => setMobileMenuOpen((prev) => !prev)}
-                className="w-9 h-9 rounded-full bg-obsidian/90 border border-hairline/15 flex items-center justify-center text-fg hover:border-indigo-glow/50 transition-colors cursor-pointer"
+                className="md:hidden w-9 h-9 rounded-[10px] border border-hairline/10 flex items-center justify-center text-fg-muted hover:text-fg transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 {mobileMenuOpen ? (
-                  <X className="w-4 h-4" />
+                  <X className="w-4 h-4" strokeWidth={1.5} />
                 ) : (
-                  <Menu className="w-4 h-4" />
+                  <Menu className="w-4 h-4" strokeWidth={1.5} />
                 )}
               </button>
             </div>
           </nav>
 
-          {/* Mobile Dropdown Drawer */}
           <AnimatePresence>
             {mobileMenuOpen && (
               <motion.div
-                initial={{ opacity: 0, y: -8, scale: 0.98 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -8, scale: 0.98 }}
-                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                className="md:hidden mt-2 p-2 rounded-2xl backdrop-blur-xl bg-surface/95 border border-hairline/15 shadow-elevated-card flex flex-col gap-1"
+                initial={{ opacity: 0, y: -4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.18, ease }}
+                className="md:hidden pb-3 flex flex-col gap-1"
               >
                 {nav.views.map((view) => {
                   const isCurrent = activeView === view.id;
@@ -179,10 +124,8 @@ export function App() {
                       key={view.id}
                       type="button"
                       onClick={() => handleNavigateView(view.id)}
-                      className={`w-full text-left rounded-xl px-4 py-2.5 text-sm font-semibold transition-all cursor-pointer ${
-                        isCurrent
-                          ? 'bg-indigo-deep text-fg border border-indigo-glow/50'
-                          : 'text-fg-muted hover:text-fg hover:bg-surface-elevated/60'
+                      className={`w-full text-left h-11 px-3 rounded-[10px] text-[15px] transition-colors cursor-pointer ${
+                        isCurrent ? 'bg-surface-elevated text-fg' : 'text-fg-muted hover:text-fg'
                       }`}
                     >
                       {view.label}
@@ -243,11 +186,10 @@ export function App() {
               initial="initial"
               animate="animate"
               exit="exit"
-              className="pt-16 md:pt-12"
+              className="pt-16"
             >
               <FastTrackProcess />
               <AnatomySection />
-              
               <FAQSection />
             </motion.div>
           )}

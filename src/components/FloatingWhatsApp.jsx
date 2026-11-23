@@ -26,26 +26,10 @@ export function FloatingWhatsApp() {
     <AnimatePresence>
       {isVisible && (
         <motion.div
-          initial={{
-            opacity: 0,
-            scale: prefersReducedMotion ? 1 : 0.85,
-            y: prefersReducedMotion ? 0 : 24
-          }}
-          animate={{
-            opacity: 1,
-            scale: 1,
-            y: 0
-          }}
-          exit={{
-            opacity: 0,
-            scale: prefersReducedMotion ? 1 : 0.85,
-            y: prefersReducedMotion ? 0 : 20
-          }}
-          transition={
-            prefersReducedMotion
-              ? { duration: 0.15 }
-              : { type: 'spring', stiffness: 260, damping: 22 }
-          }
+          initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: prefersReducedMotion ? 0 : 8 }}
+          transition={{ duration: prefersReducedMotion ? 0.15 : 0.22, ease: [0.22, 1, 0.36, 1] }}
           style={{
             bottom: 'calc(1.25rem + env(safe-area-inset-bottom, 0px))',
             right: 'calc(1.25rem + env(safe-area-inset-right, 0px))'
@@ -57,16 +41,10 @@ export function FloatingWhatsApp() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={floatingWhatsApp.ariaLabel}
-            className="group inline-flex items-center gap-2.5 rounded-full pl-4 pr-2.5 py-2.5 backdrop-blur-xl bg-surface-elevated/90 hover:bg-emerald-deep text-fg font-semibold text-xs sm:text-sm border border-emerald-glow/45 shadow-emerald-aura transition-colors duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-glow focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian"
+            className="inline-flex items-center gap-2 h-12 px-5 rounded-full bg-accent hover:bg-accent-strong text-accent-ink font-medium text-sm shadow-elevated-card transition-colors active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian"
           >
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-glow opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-glow" />
-            </span>
+            <MessageCircle className="w-4 h-4" strokeWidth={1.5} />
             <span>{floatingWhatsApp.label}</span>
-            <span className="w-8 h-8 rounded-full bg-emerald-deep/35 group-hover:bg-fg/20 border border-emerald-glow/40 flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
-              <MessageCircle className="w-4 h-4 text-emerald-glow group-hover:text-fg" />
-            </span>
           </a>
         </motion.div>
       )}

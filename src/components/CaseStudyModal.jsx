@@ -6,13 +6,22 @@ import {
   Smartphone,
   ExternalLink,
   AlertTriangle,
-  Sparkles,
-  CheckCircle2,
+  Check,
   MessageCircle,
   ArrowLeft
 } from 'lucide-react';
 import { buildWhatsAppUrl } from '../config';
 import { useContent } from '../content/pt';
+
+const focusRing =
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian';
+const smallSecondary = `inline-flex items-center justify-center gap-2 h-9 px-4 rounded-[10px] bg-surface-elevated hover:bg-surface-elevated/70 text-fg text-sm font-medium border border-hairline/10 shadow-inner-glint transition-colors active:scale-[0.98] cursor-pointer ${focusRing}`;
+const segmentItem = (active) =>
+  `inline-flex items-center gap-2 h-8 px-3 rounded-md text-sm font-medium transition-colors cursor-pointer ${focusRing} ${
+    active
+      ? 'bg-surface-elevated text-fg shadow-inner-glint'
+      : 'text-fg-muted hover:text-fg'
+  }`;
 
 export function CaseStudyModal({ project, onClose, onSelectProject }) {
   const { portfolio } = useContent();
@@ -50,151 +59,131 @@ export function CaseStudyModal({ project, onClose, onSelectProject }) {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        transition={{ duration: prefersReducedMotion ? 0.1 : 0.25 }}
-        className="fixed inset-0 z-50 bg-obsidian/95 backdrop-blur-2xl overflow-y-auto"
+        transition={{ duration: prefersReducedMotion ? 0.1 : 0.22, ease: [0.22, 1, 0.36, 1] }}
+        className="fixed inset-0 z-50 bg-obsidian/80 backdrop-blur-sm overflow-y-auto"
       >
-        <div className="min-h-[100dvh] max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 flex flex-col justify-between">
-          {/* Top Navigation Bar inside Case Study */}
-          <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-hairline/15">
-            <div className="flex items-center gap-3">
-              <button
-                type="button"
-                onClick={onClose}
-                className="inline-flex items-center gap-2 rounded-full px-4 py-2 bg-surface-elevated hover:bg-indigo-deep/40 text-fg text-xs sm:text-sm font-semibold border border-hairline/15 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-glow"
-              >
-                <ArrowLeft className="w-4 h-4" />
-                <span>{portfolio.caseStudyModal.backLabel}</span>
-              </button>
+        <div className="min-h-[100dvh] px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+          <div className="max-w-6xl mx-auto rounded-[20px] bg-surface border border-hairline/10 shadow-elevated-card p-5 sm:p-8">
+            {/* Top bar */}
+            <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-hairline/10">
+              <div className="flex items-center gap-3">
+                <button type="button" onClick={onClose} className={smallSecondary}>
+                  <ArrowLeft className="w-4 h-4" strokeWidth={1.5} />
+                  <span>{portfolio.caseStudyModal.backLabel}</span>
+                </button>
 
-              <div className="hidden sm:flex items-center gap-1.5">
-                {portfolio.items.map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => onSelectProject(item)}
-                    className={`rounded-full px-3 py-1.5 font-mono text-xs transition-colors cursor-pointer ${
-                      item.id === project.id
-                        ? 'bg-indigo-deep text-fg border border-indigo-glow/50'
-                        : 'bg-surface text-fg-muted hover:text-fg border border-hairline/10'
-                    }`}
-                  >
-                    {item.name}
-                  </button>
-                ))}
+                <div className="hidden sm:inline-flex items-center p-1 rounded-[10px] bg-obsidian border border-hairline/10">
+                  {portfolio.items.map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => onSelectProject(item)}
+                      aria-pressed={item.id === project.id}
+                      className={segmentItem(item.id === project.id)}
+                    >
+                      {item.name}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={smallSecondary}
+                >
+                  <span>{portfolio.openExternalLabel}</span>
+                  <ExternalLink className="w-4 h-4 text-fg-muted" strokeWidth={1.5} />
+                </a>
+
+                <button
+                  type="button"
+                  onClick={onClose}
+                  aria-label="Fechar estudo de caso"
+                  className={`${smallSecondary} w-9 px-0`}
+                >
+                  <X className="w-4 h-4" strokeWidth={1.5} />
+                </button>
               </div>
             </div>
 
-            <div className="flex items-center gap-3">
-              <a
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 bg-surface-elevated hover:bg-indigo-deep/40 text-fg text-xs sm:text-sm font-semibold border border-indigo-glow/40 transition-colors"
-              >
-                <span>{portfolio.openExternalLabel}</span>
-                <ExternalLink className="w-3.5 h-3.5 text-indigo-glow" />
-              </a>
-
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="Fechar Estudo de Caso"
-                className="w-10 h-10 rounded-full bg-surface-elevated hover:bg-danger-muted/20 text-fg flex items-center justify-center border border-hairline/15 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-glow"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-          </div>
-
-          {/* Project Title & Viewport Toggle Header */}
-          <div className="py-6 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div>
-              <div className="flex flex-wrap items-center gap-2.5 mb-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 bg-emerald-deep/25 border border-emerald-glow/40 font-mono text-xs text-emerald-glow">
-                  <span className="w-2 h-2 rounded-full bg-emerald-glow animate-ping" />
-                  {portfolio.liveBadge}
-                </span>
-                <span className="font-mono text-xs text-fg-muted px-3 py-0.5 rounded-full bg-surface-elevated border border-hairline/15">
-                  {project.niche}
-                </span>
-                {project.metric && (
-                  <span className="font-mono text-xs text-indigo-glow px-3 py-0.5 rounded-full bg-indigo-deep/20 border border-indigo-glow/35">
-                    {project.metric}
+            {/* Title + viewport toggle */}
+            <div className="py-6 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+              <div>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mb-2 font-mono text-xs text-fg-subtle">
+                  <span className="inline-flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+                    {portfolio.liveBadge}
                   </span>
-                )}
+                  <span>{project.niche}</span>
+                  {project.metric && (
+                    <span className="text-fg-muted tabular-nums">{project.metric}</span>
+                  )}
+                </div>
+
+                <h2
+                  id="case-study-title"
+                  className="font-display font-medium text-2xl sm:text-4xl text-fg tracking-[-0.02em] leading-[1.1]"
+                >
+                  {project.name}
+                </h2>
+                <p className="text-sm sm:text-base text-fg-muted mt-2 max-w-2xl">
+                  {project.headline}
+                </p>
               </div>
 
-              <h2
-                id="case-study-title"
-                className="font-display font-extrabold text-2xl sm:text-4xl text-fg tracking-tight"
-              >
-                {project.name}
-              </h2>
-              <p className="text-sm sm:text-base text-fg-muted mt-1 max-w-2xl">
-                {project.headline}
-              </p>
+              <div className="inline-flex items-center p-1 rounded-[10px] bg-obsidian border border-hairline/10 self-start lg:self-auto">
+                <button
+                  type="button"
+                  onClick={() => setViewportMode('desktop')}
+                  aria-pressed={viewportMode === 'desktop'}
+                  className={segmentItem(viewportMode === 'desktop')}
+                >
+                  <Monitor className="w-4 h-4" strokeWidth={1.5} />
+                  <span>{portfolio.caseStudyModal.desktopView}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewportMode('mobile')}
+                  aria-pressed={viewportMode === 'mobile'}
+                  className={segmentItem(viewportMode === 'mobile')}
+                >
+                  <Smartphone className="w-4 h-4" strokeWidth={1.5} />
+                  <span>{portfolio.caseStudyModal.mobileView}</span>
+                </button>
+              </div>
             </div>
 
-            {/* Interactive Desktop / Mobile Switcher */}
-            <div className="inline-flex items-center p-1 rounded-full bg-surface-elevated border border-hairline/15 self-start lg:self-auto">
-              <button
-                type="button"
-                onClick={() => setViewportMode('desktop')}
-                className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-all cursor-pointer ${
-                  viewportMode === 'desktop'
-                    ? 'bg-indigo-deep text-fg shadow-indigo-aura'
-                    : 'text-fg-muted hover:text-fg'
-                }`}
-              >
-                <Monitor className="w-4 h-4" />
-                <span>{portfolio.caseStudyModal.desktopView}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewportMode('mobile')}
-                className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-all cursor-pointer ${
-                  viewportMode === 'mobile'
-                    ? 'bg-emerald-deep text-fg shadow-emerald-aura'
-                    : 'text-fg-muted hover:text-fg'
-                }`}
-              >
-                <Smartphone className="w-4 h-4" />
-                <span>{portfolio.caseStudyModal.mobileView}</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Full-Scale Interactive Live Preview Frame */}
-          <div className="p-1.5 rounded-[2rem] bg-fg/[0.04] border border-hairline/15 shadow-elevated-card mb-10">
-            <div className="rounded-[calc(2rem-0.375rem)] bg-surface border border-hairline/10 p-3 sm:p-5 flex flex-col items-center">
-              {/* Browser URL Bar */}
-              <div className="w-full flex items-center justify-between gap-2 px-4 py-2.5 mb-3 rounded-xl bg-obsidian border border-hairline/10">
+            {/* Live preview */}
+            <div className="rounded-2xl bg-obsidian border border-hairline/10 p-3 sm:p-4 flex flex-col items-center mb-8">
+              <div className="w-full flex items-center justify-between gap-2 px-4 h-10 mb-3 rounded-[10px] bg-surface border border-hairline/10">
                 <div className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-danger-muted/70" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-glow/70" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-indigo-glow/70" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-fg-subtle/40" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-fg-subtle/40" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-fg-subtle/40" />
                 </div>
                 <span className="font-mono text-xs text-fg-muted truncate">
                   {project.url}
                 </span>
-                <span className="font-mono text-[10px] text-emerald-glow uppercase">
-                  {viewportMode === 'desktop' ? '1440px Desktop' : '390px Mobile'}
+                <span className="font-mono text-xs text-fg-subtle tabular-nums shrink-0">
+                  {viewportMode === 'desktop' ? '1440px desktop' : '390px mobile'}
                 </span>
               </div>
 
-              {/* Responsive Live Iframe Container */}
               <div
-                className={`relative transition-all duration-300 rounded-2xl overflow-hidden border border-indigo-glow/30 bg-obsidian ${
+                className={`relative transition-[max-width,height] duration-300 rounded-[10px] overflow-hidden border border-hairline/10 bg-obsidian ${
                   viewportMode === 'mobile'
-                    ? 'w-full max-w-[390px] h-[660px] shadow-emerald-aura'
-                    : 'w-full h-[540px] sm:h-[640px]'
+                    ? 'w-full max-w-[390px] h-[660px]'
+                    : 'w-full max-w-full h-[540px] sm:h-[640px]'
                 }`}
               >
                 {!iframeLoaded && (
                   <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-obsidian/90 p-6 text-center">
-                    <span className="w-8 h-8 rounded-full border-2 border-indigo-glow border-t-transparent animate-spin mb-3" />
-                    <span className="font-mono text-xs text-fg-muted">
-                      Carregando site interativo ao vivo ({project.name})...
+                    <span className="w-6 h-6 rounded-full border-2 border-fg-subtle border-t-transparent animate-spin mb-3" />
+                    <span className="font-mono text-xs text-fg-subtle">
+                      Carregando o site ao vivo ({project.name})…
                     </span>
                   </div>
                 )}
@@ -208,67 +197,54 @@ export function CaseStudyModal({ project, onClose, onSelectProject }) {
                 />
               </div>
             </div>
-          </div>
 
-          {/* Case Study Breakdown: Challenge vs. Sobral Digital Solution */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10">
-            {/* Business Challenge */}
-            <div className="lg:col-span-5 p-1.5 rounded-[2rem] bg-fg/[0.02] border border-hairline/10 flex">
-              <div className="w-full rounded-[calc(2rem-0.375rem)] bg-surface/90 border border-hairline/10 p-6 sm:p-7">
-                <div className="inline-flex items-center gap-2 rounded-full px-3 py-1 mb-4 bg-danger-muted/15 border border-danger-muted/30 font-mono text-xs text-danger-muted">
-                  <AlertTriangle className="w-3.5 h-3.5" />
-                  <span>Diagnóstico Inicial</span>
+            {/* Challenge vs solution */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 mb-8">
+              <div className="lg:col-span-5 rounded-2xl bg-surface-elevated/40 border border-hairline/10 p-6">
+                <div className="inline-flex items-center gap-2 mb-4 font-mono text-xs text-fg-subtle">
+                  <AlertTriangle className="w-4 h-4 text-danger-muted" strokeWidth={1.5} />
+                  <span>Diagnóstico inicial</span>
                 </div>
-                <h3 className="font-display font-bold text-xl text-fg mb-3">
+                <h3 className="font-display font-medium text-lg text-fg mb-3">
                   {portfolio.caseStudyModal.challengeHeading}
                 </h3>
                 <p className="text-sm sm:text-base text-fg-muted leading-relaxed">
                   {project.challenge}
                 </p>
               </div>
-            </div>
 
-            {/* Sobral Digital Solution & Highlights */}
-            <div className="lg:col-span-7 p-1.5 rounded-[2rem] bg-emerald-deep/10 border border-emerald-glow/35 shadow-emerald-aura flex">
-              <div className="w-full rounded-[calc(2rem-0.375rem)] bg-surface-elevated/95 border border-emerald-glow/25 p-6 sm:p-7 flex flex-col justify-between">
-                <div>
-                  <div className="inline-flex items-center gap-2 rounded-full px-3 py-1 mb-4 bg-emerald-deep/25 border border-emerald-glow/40 font-mono text-xs text-emerald-glow">
-                    <Sparkles className="w-3.5 h-3.5" />
-                    <span>Arquitetura de Conversão</span>
-                  </div>
-                  <h3 className="font-display font-bold text-xl text-fg mb-3">
-                    {portfolio.caseStudyModal.solutionHeading}
-                  </h3>
-                  <p className="text-sm sm:text-base text-fg-muted leading-relaxed mb-5">
-                    {project.solution}
-                  </p>
+              <div className="lg:col-span-7 rounded-2xl bg-surface-elevated/40 border border-hairline/10 p-6">
+                <div className="mb-4 font-mono text-xs text-fg-subtle">
+                  Arquitetura de conversão
+                </div>
+                <h3 className="font-display font-medium text-lg text-fg mb-3">
+                  {portfolio.caseStudyModal.solutionHeading}
+                </h3>
+                <p className="text-sm sm:text-base text-fg-muted leading-relaxed mb-5">
+                  {project.solution}
+                </p>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-hairline/10">
-                    {project.highlights.map((item) => (
-                      <div
-                        key={item}
-                        className="rounded-xl bg-obsidian/70 p-3 border border-emerald-glow/20 flex items-start gap-2"
-                      >
-                        <CheckCircle2 className="w-4 h-4 text-emerald-glow shrink-0 mt-0.5" />
-                        <span className="text-xs text-fg leading-snug">
-                          {item}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-hairline/10">
+                  {project.highlights.map((item) => (
+                    <div
+                      key={item}
+                      className="rounded-[10px] bg-obsidian/60 p-3 border border-hairline/10 flex items-start gap-2"
+                    >
+                      <Check className="w-4 h-4 text-fg-muted shrink-0 mt-0.5" strokeWidth={1.5} />
+                      <span className="text-sm text-fg leading-snug">{item}</span>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
-          </div>
 
-          {/* Direct Conversion CTA Banner inside Case Study */}
-          <div className="p-1.5 rounded-[2rem] bg-indigo-deep/20 border border-indigo-glow/40 shadow-indigo-aura">
-            <div className="rounded-[calc(2rem-0.375rem)] bg-surface-elevated p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            {/* CTA */}
+            <div className="rounded-2xl bg-surface-elevated border border-hairline/10 p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div>
-                <span className="font-mono text-xs uppercase tracking-widest text-emerald-glow block mb-1">
-                  PRÓXIMO PASSO PARA SUA EMPRESA
+                <span className="block text-sm text-fg-subtle mb-1">
+                  Próximo passo para sua empresa
                 </span>
-                <h3 className="font-display font-bold text-xl sm:text-2xl text-fg">
+                <h3 className="font-display font-medium text-lg sm:text-xl text-fg">
                   Gostou da estrutura do projeto {project.name}?
                 </h3>
                 <p className="text-sm text-fg-muted mt-1">
@@ -280,12 +256,10 @@ export function CaseStudyModal({ project, onClose, onSelectProject }) {
                 href={buildWhatsAppUrl(customWhatsAppMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 rounded-full pl-6 pr-3 py-3 bg-emerald-deep hover:bg-emerald-glow text-fg font-semibold text-sm sm:text-base border border-emerald-glow/50 shadow-emerald-aura transition-colors shrink-0"
+                className={`inline-flex items-center justify-center gap-2 h-12 px-5 rounded-[10px] bg-accent hover:bg-accent-strong text-accent-ink font-medium text-[15px] shadow-inner-glint transition-colors active:scale-[0.98] shrink-0 ${focusRing}`}
               >
+                <MessageCircle className="w-4 h-4" strokeWidth={1.5} />
                 <span>{portfolio.caseStudyModal.ctaButton}</span>
-                <span className="w-9 h-9 rounded-full bg-fg/15 flex items-center justify-center">
-                  <MessageCircle className="w-4 h-4 text-fg" />
-                </span>
               </a>
             </div>
           </div>

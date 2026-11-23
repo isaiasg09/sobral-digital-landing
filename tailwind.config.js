@@ -11,16 +11,15 @@ export default {
         fg: 'rgb(var(--color-fg) / <alpha-value>)',
         'fg-muted': 'rgb(var(--color-fg-muted) / <alpha-value>)',
         'fg-subtle': 'rgb(var(--color-fg-subtle) / <alpha-value>)',
-        'indigo-glow': 'rgb(var(--color-indigo-glow) / <alpha-value>)',
-        'indigo-deep': 'rgb(var(--color-indigo-deep) / <alpha-value>)',
-        'emerald-glow': 'rgb(var(--color-emerald-glow) / <alpha-value>)',
-        'emerald-deep': 'rgb(var(--color-emerald-deep) / <alpha-value>)',
+        accent: 'rgb(var(--color-accent) / <alpha-value>)',
+        'accent-strong': 'rgb(var(--color-accent-strong) / <alpha-value>)',
+        'accent-ink': 'rgb(var(--color-accent-ink) / <alpha-value>)',
         'danger-muted': 'rgb(var(--color-danger-muted) / <alpha-value>)',
         hairline: 'rgb(var(--color-border-hairline) / <alpha-value>)'
       },
       fontFamily: {
         sans: [
-          '"Plus Jakarta Sans"',
+          '"Instrument Sans"',
           '-apple-system',
           'BlinkMacSystemFont',
           '"Segoe UI"',
@@ -28,8 +27,7 @@ export default {
           'sans-serif'
         ],
         display: [
-          '"Plus Jakarta Sans"',
-          '"Geist"',
+          '"Instrument Sans"',
           '-apple-system',
           'BlinkMacSystemFont',
           '"Segoe UI"',
@@ -37,25 +35,22 @@ export default {
         ],
         mono: [
           '"JetBrains Mono"',
-          '"Fira Code"',
           'ui-monospace',
           'SFMono-Regular',
           'monospace'
         ]
       },
       boxShadow: {
-        'inner-glint': 'inset 0 1px 1px 0 rgb(var(--color-fg) / 0.12)',
-        'emerald-aura': '0 0 40px -10px rgb(var(--color-emerald-glow) / 0.28)',
-        'indigo-aura': '0 0 45px -10px rgb(var(--color-indigo-glow) / 0.30)',
-        'elevated-card': '0 24px 48px -12px rgb(var(--color-obsidian) / 0.85)'
+        // Top highlight on dark buttons and raised surfaces, no glow
+        'inner-glint': 'inset 0 1px 0 0 rgb(255 255 255 / 0.08)',
+        // Only for objects floating over other content, like the hero phone
+        'elevated-card': '0 24px 48px -16px rgb(0 0 0 / 0.55)'
       },
-      backgroundImage: {
-        'radial-indigo':
-          'radial-gradient(circle at 50% 0%, rgb(var(--color-indigo-glow) / 0.16), transparent 70%)',
-        'radial-emerald':
-          'radial-gradient(circle at 50% 0%, rgb(var(--color-emerald-glow) / 0.15), transparent 70%)',
-        'kinetic-sweep':
-          'linear-gradient(110deg, rgb(var(--color-fg)) 0%, rgb(var(--color-fg)) 35%, rgb(var(--color-indigo-glow)) 50%, rgb(var(--color-emerald-glow)) 65%, rgb(var(--color-fg)) 100%)'
+      transitionTimingFunction: {
+        DEFAULT: 'cubic-bezier(0.22, 1, 0.36, 1)'
+      },
+      transitionDuration: {
+        DEFAULT: '160ms'
       }
     }
   },

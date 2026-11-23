@@ -17,83 +17,83 @@ function resolveMetric(id, name, defaultBadge) {
 export const ptContent = {
   brand: {
     name: 'Sobral Digital',
-    tagline: 'Estúdio de Posicionamento & Vendas Locais',
-    fullTitle: 'Sobral Digital | Estruturas Digitais de Alta Conversão'
+    tagline: 'Sites para negócios locais',
+    fullTitle: 'Sobral Digital | Sites que levam clientes ao WhatsApp'
   },
   nav: {
     skipToContent: 'Pular para o conteúdo principal',
     views: [
       { id: 'home', label: 'Início' },
-      { id: 'portfolio', label: 'Portfólio & Projetos' },
-      { id: 'process', label: 'Nosso Processo & Contato' }
+      { id: 'portfolio', label: 'Portfólio' },
+      { id: 'process', label: 'Processo' }
     ],
-    ctaLabel: 'Solicitar Diagnóstico Gratuito'
+    ctaLabel: 'Diagnóstico grátis'
   },
   hero: {
-    eyebrow: 'ESTÚDIO DE ELITE PARA NEGÓCIOS LOCAIS',
-    h1Part1: 'Pare de Perder Clientes no Google.',
-    h1Shimmer: 'Transforme Sua Empresa na Escolha Nº 1 da Sua Cidade.',
+    eyebrow: 'Sites para negócios locais',
+    h1Part1: 'Quem procura seu serviço no Google',
+    h1Shimmer: 'chega direto no seu WhatsApp',
     subtitle:
-      'Criamos vitrines digitais de alto padrão que fazem o seu negócio parecer dez vezes mais valioso, geram confiança nos primeiros 3 segundos e levam clientes decididos direto para o seu WhatsApp todos os dias.',
-    primaryCta: 'Explorar Vitrine de Projetos Ao Vivo',
-    secondaryCta: 'Solicitar Diagnóstico Gratuito no WhatsApp',
+      'Criamos o site da sua cafeteria, barbearia, restaurante ou clínica. Abre rápido no celular, mostra o que você faz de melhor e leva o cliente para o seu WhatsApp. No ar em 48 horas.',
+    primaryCta: 'Ver projetos no ar',
+    secondaryCta: 'Pedir diagnóstico grátis',
     floatingBadges: [
       {
         id: 'badge-whatsapp',
-        label: '+140% em Agendamentos no WhatsApp',
-        sub: 'Fluxo comercial direto sem intermediários',
+        label: '+140% em agendamentos no WhatsApp',
+        sub: 'Conversa direta, sem intermediários',
         accent: 'emerald'
       },
       {
         id: 'badge-google',
-        label: 'Posicionamento nº 1 no Google Local',
-        sub: 'Sua marca dominando as buscas da região',
+        label: '1º lugar no Google local',
+        sub: 'Nas buscas da sua região',
         accent: 'indigo'
       },
       {
         id: 'badge-speed',
-        label: 'Carregamento Instantâneo',
-        sub: 'Nenhum cliente desiste esperando abrir',
+        label: 'Abre em menos de 1 segundo',
+        sub: 'Ninguém desiste esperando carregar',
         accent: 'emerald'
       }
     ],
     studioMetrics: [
       {
-        value: '3 Segundos',
-        label: 'Para conquistar a confiança do visitante logo no primeiro acesso'
+        value: '3 s',
+        label: 'Para o visitante confiar no seu negócio'
       },
       {
-        value: '48 Horas',
-        label: 'Prazo ágil entre aprovação do protótipo e seu site publicado no ar'
+        value: '48 h',
+        label: 'Da aprovação do protótipo ao site no ar'
       },
       {
-        value: '24h / 7 Dias',
-        label: 'Apresentando seu espaço, preços e diferenciais mesmo de portas fechadas'
+        value: '24/7',
+        label: 'Mostrando seu espaço e seus preços, mesmo de portas fechadas'
       },
       {
-        value: '100% Direto',
-        label: 'Cliente chega no seu WhatsApp pronto para agendar ou fazer pedido'
+        value: '100%',
+        label: 'Dos contatos chegam direto no seu WhatsApp'
       }
     ]
   },
   problemAuthority: {
-    h2: 'A Diferença Entre Ser Ignorado no Google e Dominar o Seu Mercado Local',
+    h2: 'O que o cliente encontra quando pesquisa por você',
     subtitle:
-      'Quando um cliente pesquisa pelo seu serviço na cidade, ele compara você com o concorrente em segundos. Veja o que acontece com quem depende só de rede social versus quem possui uma Flagship Digital própria.',
+      'Quando um cliente pesquisa pelo seu serviço na cidade, ele compara você com o concorrente em segundos. Veja a diferença entre depender só de rede social e ter um site próprio.',
     withoutHeader: {
-      badge: 'Cenário Comum',
-      title: 'Sem Landing Page de Alta Conversão',
-      caption: 'Dependência de Instagram bagunçado e cliques perdidos no Google Maps.'
+      badge: 'Hoje',
+      title: 'Só com Instagram e Google Maps',
+      caption: 'Perfil bagunçado e cliques perdidos no Maps'
     },
     withHeader: {
-      badge: 'Padrão Sobral Digital',
-      title: 'Flagship Digital 24/7 de Alta Autoridade',
-      caption: 'Estrutura comercial própria que justifica seu preço e direciona para o WhatsApp.'
+      badge: 'Com a Sobral Digital',
+      title: 'Um site próprio, no ar 24 horas',
+      caption: 'Mostra seu valor e leva o cliente ao WhatsApp'
     },
     pairs: [
       {
         id: 'first-impression',
-        dimension: 'Primeira Impressão no Google Maps',
+        dimension: 'Primeira impressão no Google Maps',
         withoutTitle: 'Cliques perdidos para o concorrente ao lado',
         withoutDesc:
           'O cliente encontra apenas um número solto ou um link confuso, fica em dúvida se o local é realmente bom e volta para escolher outro na lista.',
@@ -103,7 +103,7 @@ export const ptContent = {
       },
       {
         id: 'contact-friction',
-        dimension: 'Caminho Até o Fechamento',
+        dimension: 'Caminho até o fechamento',
         withoutTitle: 'Cliente perdido em links e perguntas repetitivas',
         withoutDesc:
           'O interessado precisa caçar destaques antigos, mandar "oi, qual o valor?" e esperar horas sem saber quais serviços você realmente oferece.',
@@ -113,7 +113,7 @@ export const ptContent = {
       },
       {
         id: 'brand-trust',
-        dimension: 'Percepção de Valor e Preço',
+        dimension: 'Percepção de valor e preço',
         withoutTitle: 'Guerra de descontos por parecer igual a todos',
         withoutDesc:
           'Sem uma vitrine que mostre o verdadeiro nível do seu trabalho, o cliente acha tudo parecido e decide unicamente pelo mais barato.',
@@ -123,7 +123,7 @@ export const ptContent = {
       },
       {
         id: 'availability',
-        dimension: 'Vendas Fora do Horário Comercial',
+        dimension: 'Vendas fora do horário comercial',
         withoutTitle: 'Atendimento travado quando você fecha as portas',
         withoutDesc:
           'À noite ou no fim de semana, quando o cliente finalmente tem tempo de procurar, ele não encontra informações claras e esfria a compra.',
@@ -134,17 +134,17 @@ export const ptContent = {
     ]
   },
   anatomy: {
-    eyebrow: 'ENGENHARIA DE VENDAS SEM COMPLICAÇÃO',
-    h2: 'A Anatomia de um Site que Vende Sozinho',
+    eyebrow: 'Como funciona',
+    h2: 'Do Google ao WhatsApp em quatro passos',
     subtitle:
-      'Você não precisa entender nada de programação. Nós construímos uma máquina comercial dividida em 4 etapas psicológicas que transformam curiosos da sua cidade em clientes reais no seu balcão.',
+      'Você não precisa entender nada de programação. Cada site segue quatro etapas que levam quem pesquisa na sua cidade até o seu balcão.',
     steps: [
       {
         id: 'step-capture',
         stepNumber: '01',
-        timeTag: 'Segundo 0 ao 1',
-        title: 'Captura Magnética nas Buscas do Google',
-        shortLabel: '1. Captura no Google',
+        timeTag: 'Segundo 0 a 1',
+        title: 'Aparecer nas buscas do Google',
+        shortLabel: 'Busca no Google',
         headline: 'Quando procuram pelo seu serviço no bairro ou na cidade, sua empresa aparece com postura de líder.',
         description:
           'Estruturamos todos os títulos, endereços e palavras-chave do seu negócio para que o Google entenda exatamente o que você vende e destaque sua marca para quem já está com o cartão na mão.',
@@ -154,16 +154,16 @@ export const ptContent = {
           'Resumo claro de especialidades e localização logo no topo'
         ],
         visualStats: {
-          metric: '1º Clique',
+          metric: '1º clique',
           detail: 'Visitante encontra sua empresa com clareza total'
         }
       },
       {
         id: 'step-desire',
         stepNumber: '02',
-        timeTag: 'Primeiros 3 Segundos',
-        title: 'Desejo Imediato e Percepção de Alto Padrão',
-        shortLabel: '2. Desejo em 3 Segundos',
+        timeTag: 'Primeiros 3 segundos',
+        title: 'Causar boa impressão em 3 segundos',
+        shortLabel: 'Primeira impressão',
         headline: 'Nos primeiros 3 segundos, o cliente decide se a sua empresa é de confiança ou mais uma opção comum.',
         description:
           'Usamos contraste escuro de cinema, tipografia imponente e vitrines visuais dos seus melhores produtos ou procedimentos. O cliente sente na hora que está diante do melhor estabelecimento da região.',
@@ -173,7 +173,7 @@ export const ptContent = {
           'Leitura rápida e agradável pensada para quem está no celular'
         ],
         visualStats: {
-          metric: '3 Segundos',
+          metric: '3 segundos',
           detail: 'Tempo para encantar o olhar e prender a atenção'
         }
       },
@@ -181,8 +181,8 @@ export const ptContent = {
         id: 'step-trust',
         stepNumber: '03',
         timeTag: 'Segundos 4 a 15',
-        title: 'Quebra de Objeções e Prova de Autoridade',
-        shortLabel: '3. Quebra de Objeções',
+        title: 'Responder as dúvidas antes da conversa',
+        shortLabel: 'Dúvidas respondidas',
         headline: 'Eliminamos todas as dúvidas que impediriam o cliente de entrar em contato com você.',
         description:
           'Antes mesmo de falar com sua equipe, o visitante vê seus diferenciais, conhece seu espaço, entende como funciona o atendimento e sente total segurança para dar o próximo passo.',
@@ -192,16 +192,16 @@ export const ptContent = {
           'Respostas diretas para as dúvidas mais comuns do seu público'
         ],
         visualStats: {
-          metric: 'Zero Dúvida',
+          metric: 'Zero dúvida',
           detail: 'Objeções resolvidas antes mesmo da conversa começar'
         }
       },
       {
         id: 'step-whatsapp',
         stepNumber: '04',
-        timeTag: 'Momento da Decisão',
-        title: 'Disparo Direto para o WhatsApp Pronto para Fechar',
-        shortLabel: '4. Cliente no WhatsApp',
+        timeTag: 'Momento da decisão',
+        title: 'Um toque até o seu WhatsApp',
+        shortLabel: 'WhatsApp',
         headline: 'Sem cadastros longos ou carrinhos confusos: um toque leva o cliente decidido direto ao seu WhatsApp.',
         description:
           'Possuímos botões inteligentes acompanhando toda a leitura. Quando o desejo atinge o pico, o cliente clica e já abre o seu WhatsApp com uma mensagem clara dizendo exatamente o que deseja agendar ou pedir.',
@@ -211,29 +211,29 @@ export const ptContent = {
           'Mais tempo para você atender bem quem realmente quer comprar'
         ],
         visualStats: {
-          metric: 'Venda Direta',
+          metric: 'Venda direta',
           detail: 'Lead qualificado chamando no seu WhatsApp comercial'
         }
       }
     ]
   },
   portfolio: {
-    eyebrow: 'PORTFÓLIO REAL • PROJETOS NO AR',
-    h2: 'Estruturas Reais Que Transformaram Negócios Locais',
+    eyebrow: 'Projetos no ar',
+    h2: 'Sites que já atendem clientes de verdade',
     subtitle:
-      'Não trabalhamos com moldes genéricos. Explore abaixo nossos projetos em produção, entenda a estratégia aplicada e clique para navegar no site real em uma nova guia.',
-    liveBadge: 'Site Ao Vivo',
-    openCaseStudyLabel: 'Abrir em Nova Guia',
-    openExternalLabel: 'Abrir em Nova Guia',
-    viewAllPortfolioCta: 'Ver Vitrine Completa de Projetos',
+      'Cada projeto foi feito para um negócio de verdade. Veja a estratégia de cada um e abra o site real em uma nova guia.',
+    liveBadge: 'No ar',
+    openCaseStudyLabel: 'Abrir site',
+    openExternalLabel: 'Abrir site',
+    viewAllPortfolioCta: 'Ver todos os projetos',
     caseStudyModal: {
-      backLabel: 'Voltar para a Vitrine',
-      desktopView: 'Visão Computador',
-      mobileView: 'Visão Celular',
-      challengeHeading: 'O Desafio do Negócio (Por que perdia vendas)',
-      solutionHeading: 'A Solução Sobral Digital (Como multiplicamos a autoridade)',
-      resultsHeading: 'Impacto Comercial Direto',
-      ctaButton: 'Quero uma estrutura desse nível para o meu negócio'
+      backLabel: 'Voltar',
+      desktopView: 'Computador',
+      mobileView: 'Celular',
+      challengeHeading: 'O desafio',
+      solutionHeading: 'O que fizemos',
+      resultsHeading: 'Resultado',
+      ctaButton: 'Quero um site assim'
     },
     items: [
       {
@@ -245,7 +245,7 @@ export const ptContent = {
         metric: resolveMetric(
           'cafe-e-prosa',
           'Café & Prosa',
-          'Vitrine Gastronômica Digital 24/7'
+          'Cardápio e reservas pelo WhatsApp'
         ),
         accentColor: 'emerald',
         headline: 'Transformando tradição gastronômica em desejo imediato na tela do celular.',
@@ -270,7 +270,7 @@ export const ptContent = {
         metric: resolveMetric(
           'gauchos-hair',
           "Gauchos's Hair",
-          'Fluxo Direto de Agendamento VIP'
+          'Agendamento direto no WhatsApp'
         ),
         accentColor: 'indigo',
         headline: 'Posicionamento masculino de alto padrão que lota a agenda sem depender de descontos.',
@@ -295,7 +295,7 @@ export const ptContent = {
         metric: resolveMetric(
           'estacao-da-comida',
           'Estação da Comida Sorocaba',
-          'Canal Próprio de Pedidos & Presença Local'
+          'Pedidos sem taxa de aplicativo'
         ),
         accentColor: 'emerald',
         headline: 'Despertando apetite nos primeiros segundos e levando pedidos direto para o balcão.',
@@ -320,7 +320,7 @@ export const ptContent = {
         metric: resolveMetric(
           'dluxo-hair',
           "D'luxo Hair",
-          'Captação de Procedimentos de Alto Ticket'
+          'Avaliações agendadas pelo WhatsApp'
         ),
         accentColor: 'indigo',
         headline: 'Elegância e confiança clínica para atrair clientes de procedimentos de alto valor.',
@@ -339,40 +339,40 @@ export const ptContent = {
     ]
   },
   process: {
-    eyebrow: 'MÉTODO RÁPIDO E SEM DOR DE CABEÇA',
-    h2: 'Do Diagnóstico à Publicação Sem Burocracia',
+    eyebrow: 'Processo',
+    h2: 'Do diagnóstico ao site no ar em três passos',
     subtitle:
-      'Sabemos que você não tem tempo a perder com reuniões intermináveis. Cuidamos de 100% do texto comercial, do visual e da configuração técnica em 3 passos simples:',
+      'Sabemos que você não tem tempo a perder com reuniões intermináveis. Cuidamos do texto, do visual e da parte técnica.',
     steps: [
       {
         number: '01',
-        title: '1. Diagnóstico & Protótipo Sem Compromisso',
+        title: 'Diagnóstico e protótipo sem compromisso',
         description:
           'Analisamos como sua empresa aparece hoje na sua cidade, identificamos onde você está perdendo clientes e desenhamos a proposta visual ideal para o seu negócio.'
       },
       {
         number: '02',
-        title: '2. Refinamento Personalizado',
+        title: 'Ajustes com a sua equipe',
         description:
           'Escrevemos os textos persuasivos focados em vendas, organizamos seus melhores serviços e ajustamos cada botão de WhatsApp para funcionar exatamente como sua equipe atende.'
       },
       {
         number: '03',
-        title: '3. Publicação em 48h',
+        title: 'Site no ar em 48 horas',
         description:
           'Colocamos sua nova estrutura no ar em tempo recorde, pronta para receber clientes do Google Maps, do Instagram e de campanhas de anúncios com velocidade máxima.'
       }
     ],
     finalCta: {
-      title: 'Pronto para ter uma estrutura desse nível trabalhando pelo seu negócio?',
+      title: 'Vamos ver como sua empresa aparece hoje no Google',
       subtitle:
-        'Chame nossa equipe no WhatsApp agora mesmo e solicite um diagnóstico gratuito da presença digital da sua empresa.',
-      buttonText: 'Solicitar Diagnóstico Gratuito no WhatsApp'
+        'Chame no WhatsApp e receba um diagnóstico gratuito da presença digital do seu negócio.',
+      buttonText: 'Pedir diagnóstico grátis'
     }
   },
   faq: {
-    eyebrow: 'TRANSPARÊNCIA TOTAL PARA O EMPRESÁRIO',
-    h2: 'Perguntas Frequentes Antes de Começar',
+    eyebrow: 'Dúvidas',
+    h2: 'Perguntas frequentes',
     subtitle:
       'Tire suas dúvidas sobre prazos, funcionamento no celular e como cuidamos de tudo para você focar apenas em atender seus clientes.',
     items: [
@@ -397,24 +397,24 @@ export const ptContent = {
           'Você conta com suporte direto da nossa equipe pelo WhatsApp. Sempre que precisar ajustar uma informação comercial, horário de atendimento ou destaque de serviço, basta nos mandar uma mensagem que resolvemos rapidamente.'
       },
       {
-        question: 'Eu já tenho Instagram. Por que preciso de uma página própria de alta conversão?',
+        question: 'Eu já tenho Instagram. Por que preciso de um site próprio?',
         answer:
           'No Instagram o cliente se distrai com vídeos, notificações e concorrentes a cada segundo, além de não aparecer no topo para quem pesquisa um serviço urgente no Google. Sua página própria é o seu território exclusivo: sem distrações, feita com um único objetivo — fazer o visitante chamar você no WhatsApp.'
       }
     ]
   },
   floatingWhatsApp: {
-    label: 'Diagnóstico Gratuito',
+    label: 'Diagnóstico grátis',
     ariaLabel: 'Conversar no WhatsApp e solicitar diagnóstico gratuito'
   },
   footer: {
-    h2: 'Canais Oficiais & Navegação',
-    portfolioTitle: 'Projetos Ao Vivo (Estudos de Caso)',
-    navigationTitle: 'Navegação do Estúdio',
-    contactTitle: 'Atendimento Executivo',
+    h2: 'Contato e navegação',
+    portfolioTitle: 'Projetos no ar',
+    navigationTitle: 'Navegação',
+    contactTitle: 'Atendimento',
     contactDescription:
-      'Transformamos negócios locais em marcas digitais de elite com foco total em geração de clientes no WhatsApp.',
-    contactButton: 'Falar com Especialista no WhatsApp',
+      'Sites para negócios locais que levam clientes direto ao WhatsApp.',
+    contactButton: 'Falar no WhatsApp',
     rightsReserved: 'Todos os direitos reservados.'
   }
 };

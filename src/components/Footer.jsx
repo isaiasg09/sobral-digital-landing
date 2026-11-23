@@ -11,6 +11,9 @@ import { buildWhatsAppUrl } from '../config';
 import { useContent, getActiveSocialLinks } from '../content/pt';
 import { InteractiveLogo } from './InteractiveLogo';
 
+const FOCUS =
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
+
 export function Footer({ onNavigateView }) {
   const { brand, nav, portfolio, footer } = useContent();
   const activeSocials = getActiveSocialLinks();
@@ -35,19 +38,18 @@ export function Footer({ onNavigateView }) {
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-hairline/10">
-          {/* Brand Column */}
           <div className="lg:col-span-5">
             <button
               type="button"
               onClick={() => onNavigateView && onNavigateView('home')}
-              className="inline-flex items-center gap-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-glow rounded-xl cursor-pointer"
+              className={`inline-flex items-center gap-3 text-left rounded-[10px] cursor-pointer ${FOCUS}`}
             >
               <InteractiveLogo size={42} interactive={true} />
               <div>
-                <span className="block font-display font-bold text-lg text-fg leading-none">
+                <span className="block font-display font-medium text-lg text-fg leading-none">
                   {brand.name}
                 </span>
-                <span className="block font-mono text-[11px] text-fg-muted mt-1">
+                <span className="block font-mono text-xs text-fg-subtle mt-1">
                   {brand.tagline}
                 </span>
               </div>
@@ -69,9 +71,9 @@ export function Footer({ onNavigateView }) {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={platform}
-                      className="w-9 h-9 rounded-full bg-surface-elevated border border-hairline/15 flex items-center justify-center text-fg-muted hover:text-fg hover:border-indigo-glow/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-glow"
+                      className={`w-9 h-9 rounded-[10px] bg-surface-elevated border border-hairline/10 flex items-center justify-center text-fg-muted hover:text-fg transition-colors ${FOCUS}`}
                     >
-                      <IconComp className="w-4 h-4" />
+                      <IconComp className="w-4 h-4" strokeWidth={1.5} />
                     </a>
                   );
                 })}
@@ -79,19 +81,18 @@ export function Footer({ onNavigateView }) {
             )}
           </div>
 
-          {/* Portfolio Direct Links & Case Studies Column */}
           <div className="lg:col-span-4">
-            <h3 className="font-mono text-xs uppercase tracking-widest text-fg-subtle mb-4">
+            <h3 className="text-sm font-medium text-fg mb-4">
               {footer.portfolioTitle}
             </h3>
-            <ul className="space-y-2.5">
+            <ul className="space-y-3">
               {portfolio.items.map((item) => (
                 <li key={item.id}>
                   <a
                     href={item.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between gap-2 text-sm text-fg-muted hover:text-emerald-glow transition-colors group"
+                    className={`flex items-center justify-between gap-2 text-sm text-fg-muted hover:text-fg transition-colors rounded-md ${FOCUS}`}
                   >
                     <span>
                       <span>{item.name}</span>{' '}
@@ -99,25 +100,24 @@ export function Footer({ onNavigateView }) {
                         ({item.niche})
                       </span>
                     </span>
-                    <ExternalLink className="w-3.5 h-3.5 text-indigo-glow group-hover:text-emerald-glow shrink-0" />
+                    <ExternalLink className="w-4 h-4 text-fg-subtle shrink-0" strokeWidth={1.5} />
                   </a>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Multi-View Navigation & Direct WhatsApp Column */}
           <div className="lg:col-span-3">
-            <h3 className="font-mono text-xs uppercase tracking-widest text-fg-subtle mb-4">
+            <h3 className="text-sm font-medium text-fg mb-4">
               {footer.navigationTitle}
             </h3>
-            <ul className="space-y-2 mb-6">
+            <ul className="space-y-3 mb-6">
               {nav.views.map((view) => (
                 <li key={view.id}>
                   <button
                     type="button"
                     onClick={() => onNavigateView && onNavigateView(view.id)}
-                    className="text-sm text-fg-muted hover:text-fg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-glow rounded cursor-pointer"
+                    className={`text-sm text-fg-muted hover:text-fg transition-colors rounded-md cursor-pointer ${FOCUS}`}
                   >
                     {view.label}
                   </button>
@@ -129,30 +129,30 @@ export function Footer({ onNavigateView }) {
               href={buildWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full px-4 py-2.5 bg-surface-elevated hover:bg-emerald-deep/30 text-fg text-xs font-semibold border border-emerald-glow/35 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-glow"
+              className={`inline-flex items-center justify-center gap-2 h-9 px-4 rounded-[10px] bg-surface-elevated hover:bg-surface-elevated/70 text-fg text-sm font-medium border border-hairline/10 transition-colors ${FOCUS}`}
             >
-              <MessageCircle className="w-3.5 h-3.5 text-emerald-glow" />
+              <MessageCircle className="w-4 h-4 text-fg-muted" strokeWidth={1.5} />
               <span>{footer.contactButton}</span>
             </a>
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-fg-subtle font-mono">
+        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-fg-subtle">
           <p>
             &copy; {currentYear} {brand.fullTitle}. {footer.rightsReserved}
           </p>
           <nav aria-label="Links legais" className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <a
               href="/privacidade.html"
-              className="hover:text-fg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-glow rounded"
+              className={`hover:text-fg transition-colors rounded-md ${FOCUS}`}
             >
-              Política de Privacidade
+              Política de privacidade
             </a>
             <a
               href="/termos-de-servico.html"
-              className="hover:text-fg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-glow rounded"
+              className={`hover:text-fg transition-colors rounded-md ${FOCUS}`}
             >
-              Termos de Serviço
+              Termos de serviço
             </a>
           </nav>
         </div>

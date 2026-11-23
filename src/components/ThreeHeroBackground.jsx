@@ -4,11 +4,8 @@ import * as THREE from 'three';
 /**
  * Three.js 3D WebGL Background for Hero Section.
  * Features:
- * - Geometric particle field & dynamic wave topography
- * - Dual responsive point lights in Electric Indigo (#6366F1) and Emerald Neon (#10B981)
- * - Obsidian (#09090B) depth fog
- * - Parallax mouse response with smooth lerp damping
- * - Performance-optimized: pauses when offscreen, low footprint
+ * A slow, faint dot field in the warm text color. No mouse response, static under reduced motion.
+ * Pauses when offscreen.
  */
 export function ThreeHeroBackground() {
   const containerRef = useRef(null);
@@ -24,7 +21,7 @@ export function ThreeHeroBackground() {
 
     // Scene & Camera
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x09090b, 0.0018);
+    scene.fog = new THREE.FogExp2(0x161513, 0.006);
 
     const camera = new THREE.PerspectiveCamera(
       60,
@@ -49,7 +46,7 @@ export function ThreeHeroBackground() {
 
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setClearColor(0x09090b, 0);
+    renderer.setClearColor(0x161513, 0);
     container.appendChild(renderer.domElement);
 
     // Particle Grid / Wave Geometry
@@ -62,9 +59,7 @@ export function ThreeHeroBackground() {
     const colors = new Float32Array(particleCount * 3);
     const scales = new Float32Array(particleCount);
 
-    const colorIndigo = new THREE.Color(0x6366f1);
-    const colorEmerald = new THREE.Color(0x10b981);
-    const tempColor = new THREE.Color();
+    const dotColor = new THREE.Color(0xefe9de);
 
     let pIdx = 0;
     for (let i = 0; i < cols; i++) {
@@ -77,13 +72,9 @@ export function ThreeHeroBackground() {
         positions[pIdx * 3 + 1] = y;
         positions[pIdx * 3 + 2] = z;
 
-        // Gradient blend between Indigo and Emerald based on spatial coordinates
-        const ratio = (i / cols + j / rows) * 0.5;
-        tempColor.copy(colorIndigo).lerp(colorEmerald, ratio);
-
-        colors[pIdx * 3] = tempColor.r;
-        colors[pIdx * 3 + 1] = tempColor.g;
-        colors[pIdx * 3 + 2] = tempColor.b;
+        colors[pIdx * 3] = dotColor.r;
+        colors[pIdx * 3 + 1] = dotColor.g;
+        colors[pIdx * 3 + 2] = dotColor.b;
 
         scales[pIdx] = 1.0;
         pIdx++;
@@ -110,42 +101,16 @@ export function ThreeHeroBackground() {
     const particleTexture = new THREE.CanvasTexture(canvas);
 
     const material = new THREE.PointsMaterial({
-      size: 2.8,
+      size: 1.6,
       vertexColors: true,
       map: particleTexture,
       transparent: true,
-      opacity: 0.65,
-      blending: THREE.AdditiveBlending,
+      opacity: 0.35,
       depthWrite: false
     });
 
     const particles = new THREE.Points(geometry, material);
     scene.add(particles);
-
-    // Decorative Polygonal Wireframe Prism floating in the background
-    const prismGeo = new THREE.IcosahedronGeometry(22, 1);
-    const prismMat = new THREE.MeshBasicMaterial({
-      color: 0x6366f1,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.12
-    });
-    const prism = new THREE.Mesh(prismGeo, prismMat);
-    prism.position.set(28, 12, -25);
-    scene.add(prism);
-
-    // Smooth Mouse Tracking
-    let targetMouseX = 0;
-    let targetMouseY = 0;
-    let currentMouseX = 0;
-    let currentMouseY = 0;
-
-    const handlePointerMove = (e) => {
-      targetMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
-      targetMouseY = (e.clientY / window.innerHeight - 0.5) * 2;
-    };
-
-    window.addEventListener('mousemove', handlePointerMove, { passive: true });
 
     // Animation Loop
     let animationFrameId;
@@ -166,19 +131,7 @@ export function ThreeHeroBackground() {
       if (!isVisible) return;
 
       const elapsed = clock.getElapsedTime();
-      const speed = prefersReducedMotion ? 0.15 : 0.65;
-
-      // Smooth camera sway following mouse
-      currentMouseX += (targetMouseX - currentMouseX) * 0.04;
-      currentMouseY += (targetMouseY - currentMouseY) * 0.04;
-
-      camera.position.x = currentMouseX * 16;
-      camera.position.y = 35 + currentMouseY * 8;
-      camera.lookAt(0, 0, 0);
-
-      // Rotate decorative prism
-      prism.rotation.x = elapsed * 0.08 * speed;
-      prism.rotation.y = elapsed * 0.12 * speed;
+      const speed = 0.35;
 
       // Wave calculation on geometry vertices
       const posArr = geometry.attributes.position.array;
@@ -189,16 +142,15 @@ export function ThreeHeroBackground() {
           const v = j / rows;
           const wave1 = Math.sin(u * 8 + elapsed * 1.4 * speed) * 4.5;
           const wave2 = Math.cos(v * 6 + elapsed * 1.1 * speed) * 3.5;
-          const waveMouse =
-            Math.sin(u * 4 + currentMouseX * 3) * Math.cos(v * 4 + currentMouseY * 3) * 2;
-
-          posArr[idx * 3 + 1] = wave1 + wave2 + waveMouse;
+          posArr[idx * 3 + 1] = wave1 + wave2;
           idx++;
         }
       }
       geometry.attributes.position.needsUpdate = true;
 
       renderer.render(scene, camera);
+      // Reduced motion: keep the first frame as a still image
+      if (prefersReducedMotion) cancelAnimationFrame(animationFrameId);
     };
 
     animate();
@@ -218,15 +170,12 @@ export function ThreeHeroBackground() {
     // Cleanup
     return () => {
       cancelAnimationFrame(animationFrameId);
-      window.removeEventListener('mousemove', handlePointerMove);
       window.removeEventListener('resize', handleResize);
       observer.disconnect();
 
       geometry.dispose();
       material.dispose();
       particleTexture.dispose();
-      prismGeo.dispose();
-      prismMat.dispose();
       renderer.dispose();
 
       if (renderer.domElement && renderer.domElement.parentNode) {
