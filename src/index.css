@@ -1,39 +1,59 @@
+@import './styles/tokens.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  /* Warm dark ramp: a shop window at dusk. Green is the only accent, it means WhatsApp */
-  :root {
-    --color-obsidian: 22 21 19;
-    --color-surface: 28 26 24;
-    --color-surface-elevated: 38 36 33;
-    --color-fg: 239 233 222;
-    --color-fg-muted: 170 163 152;
-    --color-fg-subtle: 138 132 122;
-    --color-accent: 76 195 138;
-    --color-accent-strong: 98 211 156;
-    --color-accent-ink: 18 17 15;
-    --color-danger-muted: 229 72 77;
-    --color-border-hairline: 239 233 222;
-  }
+  html { @apply scroll-smooth bg-sd-marfim text-sd-tinta antialiased; }
+  body { @apply font-body text-base leading-[1.6]; }
+  h1, h2 { text-wrap: balance; }
+  ::selection { background: var(--sd-esmeralda); color: #fff; }
+}
 
-  html {
-    background-color: rgb(var(--color-obsidian));
-    color: rgb(var(--color-fg));
-    text-rendering: optimizeLegibility;
+/* Entrada do hero (BRAND.md §7): uma vez por visita, ~1,1 s, só transform e opacity.
+   1. Cada linha do título sobe da sua máscara (700 ms, 80 ms entre linhas; --linha vem do Hero.jsx).
+   2. Chip junto com a 1ª linha; apoio e botões sobem 12 px quando a última linha está na metade (60 ms entre eles).
+   3. As telas nunca somem: assentam de 98% a 100% em 900 ms. */
+@layer components {
+  .sd-mascara {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    /* folga para acentos, descendentes e a última letra (o tracking −.045em faz ela vazar da caixa);
+       a margem negativa devolve o espaço, então a palavra não muda de lugar */
+    padding: .12em .12em .16em;
+    margin: -.12em -.12em -.16em;
   }
-
-  body {
-    min-height: 100dvh;
-    overflow-x: hidden;
-    background-color: rgb(var(--color-obsidian));
-    color: rgb(var(--color-fg));
+  .sd-mascara > span {
+    display: inline-block;
+    animation: sd-subir var(--sd-dur-entrada) var(--sd-ease) backwards;
+    animation-delay: calc(var(--linha, 0) * 80ms);
+  }
+  .sd-entra-apoio {
+    animation: sd-entrar-apoio var(--sd-dur-entrada-apoio) var(--sd-ease) backwards;
+    animation-delay: calc((var(--linhas, 1) - 1) * 80ms + 350ms + var(--i, 0) * 60ms);
+  }
+  .sd-entra-chip {
+    animation: sd-entrar-apoio var(--sd-dur-entrada-apoio) var(--sd-ease) backwards;
+  }
+  .sd-entra-tela {
+    transform-origin: 50% 60%;
+    animation: sd-assentar var(--sd-dur-entrada-tela) var(--sd-ease) backwards;
   }
 }
 
+@keyframes sd-subir { from { transform: translateY(120%); } }
+@keyframes sd-entrar-apoio { from { opacity: 0; transform: translateY(12px); } }
+@keyframes sd-assentar { from { transform: scale(.98); } }
+
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto !important;
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
   }
+  /* sem atraso: nada fica escondido esperando a entrada */
+  .sd-mascara > span, .sd-entra-apoio, .sd-entra-chip, .sd-entra-tela, .animate-sd-acender { animation: none !important; }
 }

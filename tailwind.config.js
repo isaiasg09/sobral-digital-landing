@@ -1,58 +1,56 @@
 /** @type {import('tailwindcss').Config} */
+// Mapeia marca/tokens.css (cópia em src/styles/tokens.css). Fonte: marca/design-system/02-codigo-tailwind.md
 export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
-  darkMode: 'class',
+  // hover só onde existe mouse: no celular o toque não deixa o hover preso
+  future: { hoverOnlyWhenSupported: true },
   theme: {
     extend: {
       colors: {
-        obsidian: 'rgb(var(--color-obsidian) / <alpha-value>)',
-        surface: 'rgb(var(--color-surface) / <alpha-value>)',
-        'surface-elevated': 'rgb(var(--color-surface-elevated) / <alpha-value>)',
-        fg: 'rgb(var(--color-fg) / <alpha-value>)',
-        'fg-muted': 'rgb(var(--color-fg-muted) / <alpha-value>)',
-        'fg-subtle': 'rgb(var(--color-fg-subtle) / <alpha-value>)',
-        accent: 'rgb(var(--color-accent) / <alpha-value>)',
-        'accent-strong': 'rgb(var(--color-accent-strong) / <alpha-value>)',
-        'accent-ink': 'rgb(var(--color-accent-ink) / <alpha-value>)',
-        'danger-muted': 'rgb(var(--color-danger-muted) / <alpha-value>)',
-        hairline: 'rgb(var(--color-border-hairline) / <alpha-value>)'
+        sd: {
+          marfim: 'var(--sd-marfim)',
+          pedra: 'var(--sd-pedra)',
+          branco: 'var(--sd-branco)',
+          tinta: 'var(--sd-tinta)',
+          cinza: 'var(--sd-cinza)',
+          linha: 'var(--sd-linha)',
+          noite: 'var(--sd-noite)',
+          'noite-2': 'var(--sd-noite-2)',
+          esmeralda: 'var(--sd-esmeralda)',
+          aceso: 'var(--sd-aceso)', // só sobre a noite
+          claro: 'var(--sd-claro)',
+          'apoio-noite': 'var(--sd-apoio-noite)',
+          foco: 'var(--sd-foco)',
+          trilho: 'var(--sd-trilho)',
+          'trilho-aceso': 'var(--sd-trilho-aceso)',
+          'borda-campo': 'var(--sd-borda-campo)',
+          erro: 'var(--sd-erro)',
+        },
       },
       fontFamily: {
-        sans: [
-          '"Instrument Sans"',
-          '-apple-system',
-          'BlinkMacSystemFont',
-          '"Segoe UI"',
-          'Roboto',
-          'sans-serif'
-        ],
-        display: [
-          '"Instrument Sans"',
-          '-apple-system',
-          'BlinkMacSystemFont',
-          '"Segoe UI"',
-          'sans-serif'
-        ],
-        mono: [
-          '"JetBrains Mono"',
-          'ui-monospace',
-          'SFMono-Regular',
-          'monospace'
-        ]
+        display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+        body: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
       },
-      boxShadow: {
-        // Top highlight on dark buttons and raised surfaces, no glow
-        'inner-glint': 'inset 0 1px 0 0 rgb(255 255 255 / 0.08)',
-        // Only for objects floating over other content, like the hero phone
-        'elevated-card': '0 24px 48px -16px rgb(0 0 0 / 0.55)'
+      fontSize: {
+        'sd-h1': ['clamp(44px, 5.6vw, 84px)', { lineHeight: '.94', letterSpacing: '-.045em', fontWeight: '800' }],
+        'sd-h2': ['clamp(34px, 4.2vw, 62px)', { lineHeight: '1', letterSpacing: '-.045em', fontWeight: '800' }],
+        'sd-h3': ['26px', { lineHeight: '1.1', letterSpacing: '-.035em', fontWeight: '700' }],
+        'sd-h4': ['20px', { lineHeight: '1.2', letterSpacing: '-.035em', fontWeight: '700' }],
       },
-      transitionTimingFunction: {
-        DEFAULT: 'cubic-bezier(0.22, 1, 0.36, 1)'
+      borderRadius: { 'sd-sm': 'var(--sd-r-sm)', 'sd-md': 'var(--sd-r-md)', 'sd-lg': 'var(--sd-r-lg)' },
+      boxShadow: { sd: 'var(--sd-shadow)', 'sd-glow': 'var(--sd-glow)' },
+      transitionTimingFunction: { sd: 'var(--sd-ease)', DEFAULT: 'var(--sd-ease)' },
+      transitionDuration: { 'sd-fast': '160ms', 'sd-base': '280ms', 'sd-slow': '420ms', 'sd-foto': 'var(--sd-dur-foto)', DEFAULT: '160ms' },
+      keyframes: {
+        'sd-l8': {
+          '0%': { opacity: '1' }, '16.6%': { opacity: '0' }, '33.3%': { opacity: '1' },
+          '41.6%': { opacity: '0' }, '66.6%, 100%': { opacity: '1' },
+        },
+        'sd-surgir': { from: { opacity: '0', transform: 'translateY(-6px)' }, to: { opacity: '1', transform: 'none' } },
+        'sd-piscar': { '0%, 100%': { opacity: '1' }, '50%': { opacity: '0' } },
       },
-      transitionDuration: {
-        DEFAULT: '160ms'
-      }
-    }
+      animation: { 'sd-acender': 'sd-l8 400ms step-end both', 'sd-surgir': 'sd-surgir 280ms var(--sd-ease) both', 'sd-piscar': 'sd-piscar 1s step-end infinite' },
+    },
   },
-  plugins: []
+  plugins: [],
 };

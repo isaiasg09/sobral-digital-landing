@@ -1,5 +1,5 @@
 {
-  "name": "sobral-digital-landing",
+  "name": "sobral-digital-lab",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -9,11 +9,11 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "framer-motion": "^11.11.17",
+    "lenis": "^1.3.30",
     "lucide-react": "^0.460.0",
+    "motion": "^14.14.0",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "three": "^0.187.0"
+    "react-dom": "^18.3.1"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.3",

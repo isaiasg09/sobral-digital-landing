@@ -6,17 +6,15 @@
 export const WHATSAPP_NUMBER = "551151969134";
 
 export const WHATSAPP_MESSAGE =
-  "Olá! Quero solicitar um diagnóstico gratuito para o meu negócio.";
+  "Olá! Quero o diagnóstico gratuito.";
 
-export const PROJECT_METRICS = {};
-
-export const SOCIAL_LINKS = {};
+export const INSTAGRAM_URL = "https://www.instagram.com/sobraldigit4l/";
 
 /**
  * Builds the canonical WhatsApp click-to-chat URL.
  * Every WhatsApp link across the application MUST use this helper.
+
  *
- * justa test
  * @param {string} [customMessage] Optional custom message override
  * @returns {string} Formatted https://wa.me/ URL
  */
