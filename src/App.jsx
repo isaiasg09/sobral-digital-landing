@@ -1,4 +1,5 @@
 import { useReducedMotion } from 'motion/react';
+import { Analytics } from '@vercel/analytics/react';
 import { Cabecalho } from './components/layout/Cabecalho';
 import { Rodape } from './components/layout/Rodape';
 import { WhatsAppFixo } from './components/layout/WhatsAppFixo';
@@ -31,6 +32,7 @@ export function App() {
       <CelularViajante />
       <Rodape />
       <WhatsAppFixo />
+      <Analytics />
     </>
   );
 }
