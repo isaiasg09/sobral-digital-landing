@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { MockupCelular } from '../ui/Mockup';
 import { Interruptor } from '../ui/Interruptor';
@@ -56,7 +56,24 @@ function Palco({ largo }) {
   const noiteY = useTransform(p, [0.04, 0.16], [0, -20]);
   const mover = { ease: moverNaTela };
   const celX = useTransform(p, [0.6, 0.8], largo ? ['0%', '150%'] : ['0%', '0%'], mover);
-  const celY = useTransform(p, [0.6, 0.8], largo ? ['0%', '-4%'] : ['0%', '58%'], mover);
+  // No celular ele desce até logo abaixo dos botões: a distância é medida, porque a altura do texto
+  // e a do celular mudam com a tela (no Instagram a tela é mais baixa).
+  const texto = useRef(null);
+  const vagaCel = useRef(null);
+  const desce = useMotionValue(0);
+  useEffect(() => {
+    if (largo) return;
+    const medir = () => desce.set(Math.max(0, texto.current.offsetTop + texto.current.offsetHeight + 28 - vagaCel.current.offsetTop));
+    medir();
+    const obs = new ResizeObserver(medir);
+    obs.observe(texto.current);
+    obs.observe(vagaCel.current);
+    return () => obs.disconnect();
+  }, [largo, desce]);
+  const celYLargo = useTransform(p, [0.6, 0.8], ['0%', '-4%'], mover);
+  const avanco = useTransform(p, [0.6, 0.8], [0, 1], mover);
+  const celYEstreito = useTransform(() => avanco.get() * desce.get());
+  const celY = largo ? celYLargo : celYEstreito;
   const apoioOpacidade = useTransform(p, [0.72, 0.8], [0, 1]);
   const apoioY = useTransform(p, [0.72, 0.8], [12, 0]);
   const apoioToque = useTransform(() => (p.get() > 0.74 ? 'auto' : 'none'));
@@ -85,7 +102,7 @@ function Palco({ largo }) {
           <p className="font-display text-sd-h2 text-sd-claro">Apagada, ninguém vê.</p>
         </motion.div>
 
-        <div className={`pointer-events-none absolute inset-x-0 flex justify-center ${largo ? 'top-[30svh]' : 'top-[34svh]'}`}>
+        <div ref={vagaCel} className={`pointer-events-none absolute inset-x-0 flex justify-center ${largo ? 'top-[30svh]' : 'top-[34svh]'}`}>
           <motion.div
             ref={celular}
             role="img"
@@ -96,7 +113,7 @@ function Palco({ largo }) {
         </div>
 
         <div className="absolute inset-0 mx-auto flex max-w-[1200px] items-start px-5 pt-[max(96px,12svh)] sm:px-8 lg:items-center lg:px-10 lg:pt-0">
-          <div className="grid max-w-[600px] justify-items-start gap-6">
+          <div ref={texto} className="grid max-w-[600px] justify-items-start gap-6">
             <h1 id="hero-titulo" className="font-display text-sd-h1 text-sd-tinta">
               {PALAVRAS.map(([palavra, de], i) => (
                 <span key={palavra}>
