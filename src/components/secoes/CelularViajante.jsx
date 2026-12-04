@@ -141,7 +141,7 @@ function Viajante() {
               </div>
               <span ref={entalhe} className="absolute left-1/2 top-2 z-20 h-4 w-[34%] -translate-x-1/2 rounded-full bg-sd-tinta" />
               <motion.div style={{ x: cx, y: cy, opacity: cursor }} className="absolute inset-0 z-20">
-                <Cursor marca={decisoes[atual].marca} />
+                <Cursor marca={decisoes[atual].marca} acima={atual === decisoes.length - 1} />
               </motion.div>
             </div>
           </div>
@@ -157,21 +157,22 @@ function Viajante() {
   );
 }
 
-function Cursor({ marca }) {
+function Cursor({ marca, acima }) {
   return (
-    // A ponta da seta fica no ponto; as etiquetas vão à esquerda para não cortar na borda da tela.
+    // A ponta da seta fica no ponto; as etiquetas vão à esquerda para não cortar na borda da tela
+    // (no celular, que é estreito, ficam sob a seta) e sobem no botão de enviar, que fica no pé da tela.
     <span className="absolute left-0 top-0">
       <svg width="18" height="20" viewBox="0 0 18 20" className="absolute right-0 top-0 -scale-x-100 drop-shadow-[0_2px_4px_rgba(0,0,0,.35)]">
         <path d="M1 1l15 8-7 2-3 7z" fill="#0F766E" stroke="#fff" strokeWidth="1.5" strokeLinejoin="round" />
       </svg>
-      <span className="absolute right-3 top-4 grid justify-items-end gap-0.5">
-        <span className="whitespace-nowrap rounded-full bg-sd-esmeralda px-2 py-1 font-body text-[10px] font-bold leading-none text-white">Sobral Digital</span>
+      <span className={`absolute -right-4 grid justify-items-end gap-0.5 sm:right-3 ${acima ? 'bottom-1' : 'top-5 sm:top-4'}`}>
+        <span className="whitespace-nowrap rounded-full bg-sd-esmeralda px-1.5 py-[3px] font-body text-[9px] font-bold sm:px-2 sm:py-1 sm:text-[10px] leading-none text-white">Sobral Digital</span>
         <motion.span
           key={marca}
           initial={{ opacity: 0, y: -4 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-          className="whitespace-nowrap rounded-full bg-white px-2 py-1 font-body text-[10px] font-semibold leading-none text-sd-tinta shadow-sd"
+          className="whitespace-nowrap rounded-full bg-white px-1.5 py-[3px] font-body text-[9px] font-semibold sm:px-2 sm:py-1 sm:text-[10px] leading-none text-sd-tinta shadow-sd"
         >
           {marca}
         </motion.span>
@@ -187,9 +188,9 @@ function Conversa({ letras }) {
   const completa = texto.length === WHATSAPP_MESSAGE.length;
   return (
     <div className="flex h-full flex-col bg-sd-pedra">
-      <div className="flex items-center gap-2.5 bg-sd-tinta px-4 pb-3 pt-9 text-white">
-        <img src="/marca/simbolo-noturno.svg" alt="" width="28" height="28" className="size-7 rounded-full bg-sd-noite p-1" />
-        <span className="font-body text-sm font-bold">Sobral Digital</span>
+      <div className="flex items-center gap-2 bg-sd-tinta px-3 pb-3 pt-9 sm:gap-2.5 sm:px-4 text-white">
+        <img src="/marca/simbolo-noturno.svg" alt="" width="28" height="28" className="size-6 flex-none rounded-full bg-sd-noite p-1 sm:size-7" />
+        <span className="font-body text-xs font-bold leading-tight sm:text-sm">Sobral Digital</span>
       </div>
       <div className="flex flex-1 flex-col justify-end gap-2 p-3">
         {/* a mensagem sai do campo de texto: nasce do canto de baixo, à direita */}
@@ -198,7 +199,7 @@ function Conversa({ letras }) {
             initial={{ opacity: 0, y: 8, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.2, ease: entrar }}
-            className="max-w-[85%] origin-bottom-right self-end rounded-[14px] rounded-br-[4px] bg-sd-esmeralda px-3 py-2 font-body text-[13px] leading-snug text-white"
+            className="max-w-[85%] origin-bottom-right self-end rounded-[14px] rounded-br-[4px] bg-sd-esmeralda px-2.5 py-1.5 font-body text-[11px] leading-snug sm:px-3 sm:py-2 sm:text-[13px] text-white"
           >
             {WHATSAPP_MESSAGE}
           </motion.span>

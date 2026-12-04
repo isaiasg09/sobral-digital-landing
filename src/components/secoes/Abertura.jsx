@@ -91,7 +91,7 @@ function Palco({ largo }) {
             role="img"
             aria-label="Página inicial do site Café & Prosa, projeto de estudo, no celular"
             style={{ x: celX, y: celY, scale: celEscala }}
-            className="w-[min(240px,52vw)] [aspect-ratio:406/860]"
+            className="w-[min(240px,52vw,calc((66svh_-_88px)*.472))] [aspect-ratio:406/860] lg:w-[min(240px,52vw)]"
           />
         </div>
 

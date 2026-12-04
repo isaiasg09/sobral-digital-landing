@@ -8,7 +8,7 @@ export const WHATSAPP_NUMBER = "551151969134";
 export const WHATSAPP_MESSAGE =
   "Olá! Quero o diagnóstico gratuito.";
 
-export const INSTAGRAM_URL = "https://www.instagram.com/sobraldigit4l/";
+export const INSTAGRAM_URL = "https://www.instagram.com/sobraldigital.com.br/";
 
 /**
  * Builds the canonical WhatsApp click-to-chat URL.

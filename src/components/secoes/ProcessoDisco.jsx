@@ -62,7 +62,7 @@ function Disco() {
         </div>
 
         <div className="mx-auto grid h-full max-w-[1200px] content-end px-5 pb-[8svh] sm:px-8 lg:grid-cols-[42%_1fr] lg:content-center lg:px-10 lg:pb-0">
-          <div className="grid content-start gap-8 lg:col-start-2">
+          <div className="relative isolate grid content-start gap-8 before:absolute before:-inset-x-5 before:-bottom-[8svh] before:-top-20 before:-z-10 before:bg-[linear-gradient(to_bottom,transparent,var(--sd-pedra)_5rem)] sm:before:-inset-x-8 lg:col-start-2 lg:before:hidden">
             <header className="grid gap-4">
               <span className={rotulo}>Como funciona</span>
               <h2 id="processo-titulo" className="font-display text-sd-h2">
