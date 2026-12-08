@@ -5,13 +5,13 @@ import { MockupCelular, Selo } from '../ui/Mockup';
 import { cabecalhoSecao, rotulo, secao, textoApoio } from '../ui/estilos';
 
 // Só projetos de estudo reais (sites/PORTFOLIO_E_CASES.md), com selo. Sem métricas nem depoimentos.
-// Cidade = a que o próprio site mostra. Prints capturados em 2026-12-03 (1440 × 900 e 390 × 844).
+// Cidade = a que o próprio site mostra. Prints em 1440 × 900 e 390 × 844 (Cafeteria do Carmo e Doce Tempero: 2026-12-08).
 const projetos = [
   { nome: 'Café & Prosa', contexto: 'Cafeteria · Itu (SP)', id: 'caepro', nicho: 'cafe', url: 'https://caepro.vercel.app/' },
-  { nome: "Gaucho's Hair", contexto: 'Barbearia · Itu (SP)', id: 'gauhair', nicho: 'barbearia', url: 'https://gauhair.vercel.app/' },
+  { nome: 'Cafeteria do Carmo', contexto: 'Cafeteria · Betim (MG)', id: 'cafeteriadocarmo', nicho: 'cafe', url: 'https://cafeteriadocarmo.vercel.app/' },
   { nome: 'Clínica Veterinária Hauer', contexto: 'Clínica veterinária · Curitiba (PR)', id: 'hauer', nicho: 'clinica', url: 'https://clinicahauer.vercel.app/' },
   { nome: 'Freva Café', contexto: 'Cafeteria · Recife (PE)', id: 'freva', nicho: 'cafe', url: 'https://frevacafe.vercel.app/' },
-  { nome: 'Estação da Comida', contexto: 'Restaurante · Sorocaba (SP)', id: 'etcs', nicho: 'restaurante', url: 'https://etcs-dun.vercel.app/' },
+  { nome: 'Doce Tempero', contexto: 'Café e padaria · Chapecó (SC)', id: 'docetempero', nicho: 'padaria', url: 'https://racing-slate-ao6zji7.tmp.now/' },
   { nome: 'MB Coffee Design', contexto: 'Cafeteria · Sobral (CE)', id: 'mbcoffee', nicho: 'cafe', url: 'https://mbcoffeedesign.vercel.app/' },
 ];
 
@@ -48,7 +48,7 @@ export function Portfolio() {
         </h2>
         <p className={textoApoio}>
           Projetos de estudo para <Revela id="caepro" nicho="cafe" {...nichos}>cafeterias</Revela>,{' '}
-          <Revela id="gauhair" nicho="barbearia" {...nichos}>barbearia</Revela>, <Revela id="etcs" nicho="restaurante" {...nichos}>restaurante</Revela> e{' '}
+          <Revela id="docetempero" nicho="padaria" {...nichos}>padaria</Revela> e{' '}
           <Revela id="hauer" nicho="clinica" {...nichos}>clínica</Revela>, do jeito que o cliente vê no computador e no celular.
         </p>
       </header>
