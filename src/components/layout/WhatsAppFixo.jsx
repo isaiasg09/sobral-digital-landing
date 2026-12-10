@@ -22,7 +22,7 @@ export function WhatsAppFixo() {
     <a
       href={buildWhatsAppUrl()}
       target="_blank"
-      rel="noopener"
+      rel="noopener noreferrer"
       aria-hidden={!visivel}
       tabIndex={visivel ? undefined : -1}
       className={`fixed bottom-5 right-5 z-40 inline-flex min-h-14 items-center gap-2.5 rounded-full bg-sd-esmeralda pl-[18px] pr-[22px] font-body text-sm font-bold text-white shadow-sd transition-[opacity,transform,box-shadow] duration-sd-base ease-sd hover:shadow-sd-glow md:hidden ${visivel ? 'opacity-100' : 'pointer-events-none translate-y-4 opacity-0'}`}

@@ -16,7 +16,7 @@ export function Diagnostico() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3 [&>a:first-child]:w-full sm:[&>a:first-child]:w-auto">
-          <a href={buildWhatsAppUrl()} target="_blank" rel="noopener" className={btnPrincipal}>
+          <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className={btnPrincipal}>
             <MessageCircle className="size-5" aria-hidden="true" /> Pedir diagnóstico no WhatsApp
           </a>
           <a href="#projetos" className={btnLink}>Ver projetos antes</a>

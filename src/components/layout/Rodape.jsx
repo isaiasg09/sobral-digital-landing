@@ -24,8 +24,8 @@ export function Rodape() {
         <div>
           <h2 className={tituloColuna}>Fale com a gente</h2>
           <ul className="grid">
-            <li><L href={buildWhatsAppUrl()} target="_blank" rel="noopener">WhatsApp</L></li>
-            <li><L href={INSTAGRAM_URL} target="_blank" rel="noopener">Instagram @sobraldigital.com.br</L></li>
+            <li><L href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer">WhatsApp</L></li>
+            <li><L href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">Instagram @sobraldigital.com.br</L></li>
           </ul>
         </div>
       </div>

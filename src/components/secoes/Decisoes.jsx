@@ -49,7 +49,7 @@ function DecisoesRolando() {
               {d.texto}
             </motion.p>
             <div className={`transition-[opacity,transform] duration-sd-base ease-sd ${atual === 3 ? 'opacity-100' : 'pointer-events-none translate-y-2 opacity-0'}`}>
-              <a href={buildWhatsAppUrl()} target="_blank" rel="noopener" className={btnPrincipal} tabIndex={atual === 3 ? 0 : -1}>
+              <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className={btnPrincipal} tabIndex={atual === 3 ? 0 : -1}>
                 Pedir diagnóstico gratuito <ArrowRight className="size-[18px]" aria-hidden="true" />
               </a>
             </div>

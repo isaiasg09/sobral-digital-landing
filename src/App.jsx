@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { useReducedMotion } from 'motion/react';
 import { Analytics } from '@vercel/analytics/react';
+import { AvisoCookies, lerConsentimento } from './components/layout/AvisoCookies';
 import { Cabecalho } from './components/layout/Cabecalho';
 import { Rodape } from './components/layout/Rodape';
 import { WhatsAppFixo } from './components/layout/WhatsAppFixo';
@@ -15,6 +17,7 @@ import { CelularViajante } from './components/secoes/CelularViajante';
 // A versão aprovada continua em ../sobral-digital-landing.
 export function App() {
   const reduz = useReducedMotion();
+  const [analyticsAtivo, setAnalyticsAtivo] = useState(() => lerConsentimento() === 'accepted');
   return (
     <>
       <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-sd-sm focus:bg-white focus:px-4 focus:py-3 focus:font-bold">
@@ -32,7 +35,8 @@ export function App() {
       <CelularViajante />
       <Rodape />
       <WhatsAppFixo />
-      <Analytics />
+      <AvisoCookies onEscolha={setAnalyticsAtivo} />
+      {analyticsAtivo && <Analytics />}
     </>
   );
 }

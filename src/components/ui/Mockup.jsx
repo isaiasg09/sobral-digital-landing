@@ -25,6 +25,7 @@ export function MockupNavegador({ src, alt, endereco, prioridade = false }) {
           height="900"
           fetchpriority={prioridade ? 'high' : undefined}
           loading={prioridade ? 'eager' : 'lazy'}
+          decoding="async"
           className="size-full object-cover object-top"
         />
       </div>
@@ -36,7 +37,7 @@ export function MockupCelular({ src, alt, className = '', noite = false }) {
   return (
     <figure className={`m-0 w-full rounded-[30px] p-2 ${noite ? 'bg-sd-noite-2 shadow-[inset_0_0_0_1px_var(--sd-trilho)]' : 'bg-sd-tinta shadow-sd'} ${className}`}>
       <div className={`relative aspect-[390/844] overflow-hidden rounded-sd-lg bg-sd-pedra before:absolute before:left-1/2 before:top-2 before:z-10 before:h-4 before:w-[34%] before:-translate-x-1/2 before:rounded-full ${noite ? 'before:bg-sd-noite-2' : 'before:bg-sd-tinta'}`}>
-        <img src={src} alt={alt} width="390" height="844" loading="lazy" className="size-full object-cover object-top" />
+        <img src={src} alt={alt} width="390" height="844" loading="lazy" decoding="async" className="size-full object-cover object-top" />
       </div>
     </figure>
   );

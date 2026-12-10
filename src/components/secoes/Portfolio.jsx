@@ -30,6 +30,7 @@ function Revela({ id, nicho, setFoco, children }) {
         width="390"
         height="844"
         loading="lazy"
+        decoding="async"
         className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-3 hidden w-[120px] -translate-x-1/2 translate-y-2 rotate-[-3deg] rounded-sd-sm opacity-0 shadow-sd transition-[opacity,transform,clip-path] duration-150 ease-sd group-hover/r:duration-sd-base motion-reduce:translate-y-0 motion-reduce:rotate-0 [clip-path:inset(100%_0_0_0_round_12px)] group-hover/r:translate-y-0 group-hover/r:rotate-0 group-hover/r:opacity-100 group-hover/r:[clip-path:inset(0_0_0_0_round_12px)] [@media(hover:hover)]:block"
       />
     </span>
@@ -68,6 +69,7 @@ export function Portfolio() {
                   width="960"
                   height="600"
                   loading="lazy"
+                  decoding="async"
                   className="size-full object-cover object-top transition-transform duration-sd-slow ease-sd group-hover:scale-[1.03] group-hover:duration-sd-foto"
                 />
                 {/* Micro animação: o celular espia no canto e sobe no hover/foco. */}
@@ -79,7 +81,7 @@ export function Portfolio() {
               <div className="grid justify-items-start gap-2.5 px-6 pb-6 pt-5">
                 <Selo />
                 <h3 className="font-display text-sd-h3">
-                  <a href={p.url} target="_blank" rel="noopener" className="after:absolute after:inset-0 focus-visible:outline-none">
+                  <a href={p.url} target="_blank" rel="noopener noreferrer" className="after:absolute after:inset-0 focus-visible:outline-none">
                     {p.nome}
                     <span className="sr-only"> (abre o site em nova aba)</span>
                   </a>
