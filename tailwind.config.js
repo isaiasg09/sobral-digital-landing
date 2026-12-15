@@ -1,7 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 // Mapeia marca/tokens.css (cópia em src/styles/tokens.css). Fonte: marca/design-system/02-codigo-tailwind.md
 export default {
-  content: ['./index.html', './src/**/*.{js,jsx}'],
+  content: ['./index.html', './en/index.html', './src/**/*.{js,jsx}'],
   // hover só onde existe mouse: no celular o toque não deixa o hover preso
   future: { hoverOnlyWhenSupported: true },
   theme: {

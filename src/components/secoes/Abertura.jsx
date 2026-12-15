@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
+import { useIdioma } from '../../i18n/IdiomaContext';
 import { MockupCelular } from '../ui/Mockup';
 import { Interruptor } from '../ui/Interruptor';
 import { btnPrincipal, btnSecundario, textoApoio } from '../ui/estilos';
@@ -14,9 +15,7 @@ import { ACENDE } from './roteiro';
 // · .60–.80 o título sobe das máscaras e o celular vai para o lado · .80–1 pausa com tudo aceso.
 // O celular em si é o CelularViajante.jsx: aqui fica só a vaga dele, que esta cena move.
 const LUZ = [0.18, 0.62];
-const PALAVRAS = [['Tire', 0.6], ['seu', 0.612], ['negócio', 0.63], ['do', 0.662], ['escuro.', 0.676]];
 const mascara = 'inline-block overflow-hidden align-top px-[.12em] -mx-[.12em] pt-[.12em] -mt-[.12em] pb-[.16em] -mb-[.16em]';
-const textoHero = 'Site próprio, claro e rápido no celular, com caminho direto para o WhatsApp da sua equipe. Investimento definido após diagnóstico.';
 
 export function Abertura() {
   const reduz = useReducedMotion();
@@ -38,6 +37,8 @@ function useLargo() {
 }
 
 function Palco({ largo }) {
+  const { idioma, t } = useIdioma();
+  const palavras = t.abertura.palavras;
   const secao = viagem.abertura;
   const celular = viagem.hero;
   const { scrollYProgress: p } = useScroll({ target: secao, offset: ['start start', 'end end'] });
@@ -98,15 +99,17 @@ function Palco({ largo }) {
           style={{ opacity: noiteOpacidade, y: noiteY }}
           className="absolute inset-x-0 top-[max(96px,12svh)] grid justify-items-center gap-4 px-5 text-center"
         >
-          <span className="font-body text-xs font-bold uppercase leading-none tracking-[.14em] text-sd-apoio-noite">Role para acender</span>
-          <p className="font-display text-sd-h2 text-sd-claro">Apagada, ninguém vê.</p>
+          <span className="font-body text-xs font-bold uppercase leading-none tracking-[.14em] text-sd-apoio-noite">
+            {t.abertura.eyebrowEscuro}
+          </span>
+          <p className="font-display text-sd-h2 text-sd-claro">{t.abertura.tituloEscuro}</p>
         </motion.div>
 
         <div ref={vagaCel} className={`pointer-events-none absolute inset-x-0 flex justify-center ${largo ? 'top-[30svh]' : 'top-[34svh]'}`}>
           <motion.div
             ref={celular}
             role="img"
-            aria-label="Página inicial do site Café & Prosa, projeto de estudo, no celular"
+            aria-label={t.abertura.celularAria}
             style={{ x: celX, y: celY, scale: celEscala }}
             className="w-[min(240px,52vw,calc((66svh_-_88px)*.472))] [aspect-ratio:406/860] lg:w-[min(240px,52vw)]"
           />
@@ -115,19 +118,19 @@ function Palco({ largo }) {
         <div className="absolute inset-0 mx-auto flex max-w-[1200px] items-start px-5 pt-[max(96px,12svh)] sm:px-8 lg:items-center lg:px-10 lg:pt-0">
           <div ref={texto} className="grid max-w-[600px] justify-items-start gap-6">
             <h1 id="hero-titulo" className="font-display text-sd-h1 text-sd-tinta">
-              {PALAVRAS.map(([palavra, de], i) => (
-                <span key={palavra}>
-                  <Palavra p={p} de={de} destaque={i === PALAVRAS.length - 1}>{palavra}</Palavra>{' '}
+              {palavras.map(([palavra, de], i) => (
+                <span key={`${idioma}-${i}`}>
+                  <Palavra p={p} de={de} destaque={i === palavras.length - 1}>{palavra}</Palavra>{' '}
                 </span>
               ))}
             </h1>
             <motion.div style={{ opacity: apoioOpacidade, y: apoioY, pointerEvents: apoioToque }} className="grid justify-items-start gap-6">
-              <p className={textoApoio}>{textoHero}</p>
+              <p className={textoApoio}>{t.abertura.textoHero}</p>
               <div className="flex w-full flex-wrap gap-3 [&>*]:flex-1 sm:[&>*]:flex-none">
                 <a href="#diagnostico" className={btnPrincipal}>
-                  Pedir diagnóstico gratuito <ArrowRight className="size-[18px]" aria-hidden="true" />
+                  {t.abertura.ctaPrincipal} <ArrowRight className="size-[18px]" aria-hidden="true" />
                 </a>
-                <a href="#projetos" className={btnSecundario}>Ver projetos</a>
+                <a href="#projetos" className={btnSecundario}>{t.abertura.ctaSecundario}</a>
               </div>
             </motion.div>
           </div>
@@ -227,20 +230,26 @@ function Pixels({ luz, origem }) {
 
 // Movimento reduzido: o hero já aceso, parado.
 function AberturaParada() {
+  const { t } = useIdioma();
+
   return (
     <section id="inicio" aria-labelledby="hero-titulo" className="mx-auto grid max-w-[1200px] items-center gap-10 px-5 pb-16 pt-10 sm:px-8 lg:grid-cols-[1.2fr_.8fr] lg:px-10 lg:pb-24 lg:pt-[72px]">
       <div className="grid justify-items-start gap-6">
         <h1 id="hero-titulo" className="font-display text-sd-h1">
-          Tire seu negócio do <span className="text-sd-esmeralda">escuro</span>.
+          {t.abertura.h1ParadoAntes}
+          <span className="text-sd-esmeralda">{t.abertura.h1ParadoDestaque}</span>
+          {t.abertura.h1ParadoDepois}
         </h1>
-        <p className={textoApoio}>{textoHero}</p>
+        <p className={textoApoio}>{t.abertura.textoHero}</p>
         <div className="flex w-full flex-wrap gap-3 [&>*]:flex-1 sm:[&>*]:flex-none">
-          <a href="#diagnostico" className={btnPrincipal}>Pedir diagnóstico gratuito <ArrowRight className="size-[18px]" aria-hidden="true" /></a>
-          <a href="#projetos" className={btnSecundario}>Ver projetos</a>
+          <a href="#diagnostico" className={btnPrincipal}>
+            {t.abertura.ctaPrincipal} <ArrowRight className="size-[18px]" aria-hidden="true" />
+          </a>
+          <a href="#projetos" className={btnSecundario}>{t.abertura.ctaSecundario}</a>
         </div>
       </div>
       <div className="mx-auto w-full max-w-[240px]">
-        <MockupCelular src="/telas/caepro-mob.jpg" alt="Página inicial do site Café & Prosa, projeto de estudo, no celular" />
+        <MockupCelular src="/telas/caepro-mob.jpg" alt={t.abertura.celularAria} />
       </div>
     </section>
   );

@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { useIdioma } from '../../i18n/IdiomaContext';
 import { rotulo, textoApoio } from '../ui/estilos';
-import { etapas } from './etapas';
 import { Processo } from './Processo';
 import { moverNaTela } from '../../lib/curvas';
 
@@ -16,6 +16,8 @@ export function ProcessoDisco() {
 }
 
 function Disco() {
+  const { t } = useIdioma();
+  const etapas = t.processo.etapas;
   const secao = useRef(null);
   const { scrollYProgress: p } = useScroll({ target: secao, offset: ['start start', 'end end'] });
   const giro = useTransform(p, ENTRADA, GIRO, { ease: moverNaTela });
@@ -42,7 +44,7 @@ function Disco() {
               ))}
             </svg>
             {etapas.map((et, i) => (
-              <div key={et.titulo} className="absolute left-1/2 top-1/2 size-0" style={{ transform: `rotate(${i * PASSO}deg) translateX(calc(var(--r) - 1.6em))` }}>
+              <div key={et.id} className="absolute left-1/2 top-1/2 size-0" style={{ transform: `rotate(${i * PASSO}deg) translateX(calc(var(--r) - 1.6em))` }}>
                 {/* Centraliza no ponto; dentro, desfaz o giro do disco e o ângulo da etapa para o número ficar em pé. */}
                 <span className="absolute -translate-x-1/2 -translate-y-1/2">
                   <motion.span style={{ rotate: contraGiro }} className="block">
@@ -64,9 +66,11 @@ function Disco() {
         <div className="mx-auto grid h-full max-w-[1200px] content-end px-5 pb-[8svh] sm:px-8 lg:grid-cols-[42%_1fr] lg:content-center lg:px-10 lg:pb-0">
           <div className="relative isolate grid content-start gap-8 before:absolute before:-inset-x-5 before:-bottom-[8svh] before:-top-20 before:-z-10 before:bg-[linear-gradient(to_bottom,transparent,var(--sd-pedra)_5rem)] sm:before:-inset-x-8 lg:col-start-2 lg:before:hidden">
             <header className="grid gap-4">
-              <span className={rotulo}>Como funciona</span>
+              <span className={rotulo}>{t.processo.rotulo}</span>
               <h2 id="processo-titulo" className="font-display text-sd-h2">
-                Do diagnóstico ao ar, em <span className="text-sd-esmeralda">4 etapas</span>.
+                {t.processo.h2Antes}
+                <span className="text-sd-esmeralda">{t.processo.h2Destaque}</span>
+                {t.processo.h2Depois}
               </h2>
             </header>
             <motion.div
@@ -77,13 +81,15 @@ function Disco() {
               className="grid gap-2 border-l-2 border-sd-esmeralda pl-5"
               aria-live="polite"
             >
-              <span className={rotulo}>Etapa {String(atual + 1).padStart(2, '0')} de 04</span>
+              <span className={rotulo}>
+                {t.processo.etapaContador(String(atual + 1).padStart(2, '0'), String(etapas.length).padStart(2, '0'))}
+              </span>
               <h3 className="font-display text-sd-h3">{e.titulo}</h3>
               <p className={textoApoio}>{e.texto}</p>
             </motion.div>
             {/* A lista inteira continua no documento para leitor de tela e busca. */}
             <ol className="sr-only">
-              {etapas.map((et) => <li key={et.titulo}>{et.titulo}: {et.texto}</li>)}
+              {etapas.map((et) => <li key={et.id}>{et.titulo}: {et.texto}</li>)}
             </ol>
           </div>
         </div>

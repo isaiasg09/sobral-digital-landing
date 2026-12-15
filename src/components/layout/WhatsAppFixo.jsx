@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { MessageCircle } from 'lucide-react';
 import { buildWhatsAppUrl } from '../../config';
+import { useIdioma } from '../../i18n/IdiomaContext';
 
 // Só no celular. Some na abertura, nas decisões (que têm o próprio botão) e no CTA final: nunca dois WhatsApp visíveis.
 export function WhatsAppFixo() {
+  const { idioma, t } = useIdioma();
   const [visivel, setVisivel] = useState(false);
 
   useEffect(() => {
@@ -20,14 +22,14 @@ export function WhatsAppFixo() {
 
   return (
     <a
-      href={buildWhatsAppUrl()}
+      href={buildWhatsAppUrl(undefined, idioma)}
       target="_blank"
       rel="noopener noreferrer"
       aria-hidden={!visivel}
       tabIndex={visivel ? undefined : -1}
       className={`fixed bottom-5 right-5 z-40 inline-flex min-h-14 items-center gap-2.5 rounded-full bg-sd-esmeralda pl-[18px] pr-[22px] font-body text-sm font-bold text-white shadow-sd transition-[opacity,transform,box-shadow] duration-sd-base ease-sd hover:shadow-sd-glow md:hidden ${visivel ? 'opacity-100' : 'pointer-events-none translate-y-4 opacity-0'}`}
     >
-      <MessageCircle className="size-5" aria-hidden="true" /> WhatsApp
+      <MessageCircle className="size-5" aria-hidden="true" /> {t.whatsappFixo.rotulo}
     </a>
   );
 }

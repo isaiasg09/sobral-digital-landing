@@ -13,3 +13,7 @@ export function rolarAte(y, opcoes = {}) {
   if (lenis) lenis.scrollTo(y, { duration: 1.6, ...opcoes });
   else window.scrollTo(0, y);
 }
+
+export function redimensionarRolagem() {
+  lenis?.resize();
+}

@@ -1,4 +1,9 @@
-export function Interruptor({ ligado, onChange, rotulos = ['Vitrine apagada', 'Vitrine acesa'], className = 'text-sd-tinta' }) {
+import { useIdioma } from '../../i18n/IdiomaContext';
+
+export function Interruptor({ ligado, onChange, rotulos, className = 'text-sd-tinta' }) {
+  const { t } = useIdioma();
+  const rotulosAtivos = rotulos ?? t.interruptor.rotulos;
+
   return (
     <label className={`group relative inline-flex min-h-11 cursor-pointer select-none items-center gap-3 font-body text-sm font-bold ${className}`}>
       <input type="checkbox" role="switch" checked={ligado} onChange={(e) => onChange(e.target.checked)} className="peer sr-only" />
@@ -11,7 +16,7 @@ export function Interruptor({ ligado, onChange, rotulos = ['Vitrine apagada', 'V
           peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-[3px] peer-focus-visible:outline-sd-foco
           motion-reduce:after:transition-none"
       />
-      <span>{ligado ? rotulos[1] : rotulos[0]}</span>
+      <span>{ligado ? rotulosAtivos[1] : rotulosAtivos[0]}</span>
     </label>
   );
 }

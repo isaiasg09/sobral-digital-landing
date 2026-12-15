@@ -1,7 +1,10 @@
+import { useIdioma } from '../../i18n/IdiomaContext';
+
 export function Selo({ className = '' }) {
+  const { t } = useIdioma();
   return (
     <span className={`inline-flex min-h-[26px] items-center gap-2 rounded-full bg-sd-pedra px-2.5 font-body text-[11px] font-bold uppercase tracking-[.1em] text-sd-tinta before:size-1.5 before:rounded-full before:bg-sd-esmeralda ${className}`}>
-      Projeto de estudo
+      {t.mockup.selo}
     </span>
   );
 }

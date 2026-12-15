@@ -1,15 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { useIdioma } from '../../i18n/IdiomaContext';
+import { SeletorIdioma } from '../ui/SeletorIdioma';
 import { btnPrincipal, sublinhado } from '../ui/estilos';
-
-const links = [
-  { href: '#projetos', rotulo: 'Projetos' },
-  { href: '#processo', rotulo: 'Como funciona' },
-  { href: '#duvidas', rotulo: 'Dúvidas' },
-];
 
 // noite: sobre a Abertura escura (LAB). Sem ela (movimento reduzido), volta ao cabeçalho claro.
 export function Cabecalho({ noite = false }) {
+  const { t } = useIdioma();
   const [aberto, setAberto] = useState(false);
 
   useEffect(() => {
@@ -22,11 +19,17 @@ export function Cabecalho({ noite = false }) {
   return (
     <header className={noite ? 'absolute inset-x-0 top-0 z-30' : 'relative z-30 bg-sd-marfim'}>
       <div className="mx-auto flex min-h-[72px] max-w-[1200px] items-center justify-between gap-6 px-5 sm:px-8 lg:px-10">
-        <a href="#inicio" aria-label="Sobral Digital, início" className="inline-flex min-h-11 items-center">
-          <img src={noite ? '/marca/logo-horizontal-noturno.svg' : '/marca/logo-horizontal.svg'} alt="" width="150" height="32" className="h-auto w-[126px] md:w-[150px]" />
+        <a href="#inicio" aria-label={t.cabecalho.logoAria} className="inline-flex min-h-11 items-center">
+          <img
+            src={noite ? '/marca/logo-horizontal-noturno.svg' : '/marca/logo-horizontal.svg'}
+            alt=""
+            width="150"
+            height="32"
+            className="h-auto w-[126px] md:w-[150px]"
+          />
         </a>
-        <nav aria-label="Principal" className="hidden items-center gap-7 md:flex">
-          {links.map((l) => (
+        <nav aria-label={t.cabecalho.navAria} className="hidden items-center gap-6 md:flex">
+          {t.cabecalho.links.map((l) => (
             <a
               key={l.href}
               href={l.href}
@@ -35,13 +38,14 @@ export function Cabecalho({ noite = false }) {
               <span className={sublinhado}>{l.rotulo}</span>
             </a>
           ))}
-          <a href="#diagnostico" className={btnPrincipal}>Pedir diagnóstico</a>
+          <SeletorIdioma noite={noite} />
+          <a href="#diagnostico" className={btnPrincipal}>{t.cabecalho.ctaDesktop}</a>
         </nav>
         <button
           type="button"
           aria-expanded={aberto}
           aria-controls="menu-celular"
-          aria-label={aberto ? 'Fechar menu' : 'Abrir menu'}
+          aria-label={aberto ? t.cabecalho.fecharMenu : t.cabecalho.abrirMenu}
           onClick={() => setAberto(!aberto)}
           className={`grid size-11 place-items-center rounded-sd-sm md:hidden ${noite ? 'text-sd-claro shadow-[inset_0_0_0_1.5px_var(--sd-trilho)]' : 'text-sd-tinta shadow-[inset_0_0_0_1.5px_var(--sd-linha)]'}`}
         >
@@ -50,11 +54,11 @@ export function Cabecalho({ noite = false }) {
       </div>
       <nav
         id="menu-celular"
-        aria-label="Principal (celular)"
+        aria-label={t.cabecalho.navMobileAria}
         hidden={!aberto}
         className="absolute inset-x-0 top-full animate-sd-surgir border-t border-sd-linha bg-sd-marfim px-5 pb-6 pt-2 shadow-sd md:hidden"
       >
-        {links.map((l) => (
+        {t.cabecalho.links.map((l) => (
           <a
             key={l.href}
             href={l.href}
@@ -64,8 +68,14 @@ export function Cabecalho({ noite = false }) {
             {l.rotulo}
           </a>
         ))}
+        <div className="flex min-h-[52px] items-center justify-between border-b border-sd-linha">
+          <span className="font-body text-xs font-bold uppercase tracking-[.14em] text-sd-cinza">
+            {t.idioma.seletorAria}
+          </span>
+          <SeletorIdioma onTrocar={() => setAberto(false)} />
+        </div>
         <a href="#diagnostico" onClick={() => setAberto(false)} className={`mt-4 w-full ${btnPrincipal}`}>
-          Pedir diagnóstico gratuito
+          {t.cabecalho.ctaMobile}
         </a>
       </nav>
     </header>

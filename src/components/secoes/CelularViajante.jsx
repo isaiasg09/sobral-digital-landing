@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { frame, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { SendHorizontal } from 'lucide-react';
-import { WHATSAPP_MESSAGE } from '../../config';
+import { useIdioma } from '../../i18n/IdiomaContext';
 import { entrar, moverNaTela } from '../../lib/curvas';
 import { viagem } from '../../lib/viagem';
-import { ACENDE, PASSOS, cursorX, cursorY, decisoes, fitaY } from './roteiro';
+import { ACENDE, PASSOS, cursorX, cursorY, fitaY } from './roteiro';
 
 // Um celular só, da abertura ao portfólio. As seções têm vagas vazias (viagem.hero, viagem.vaga, viagem.card)
 // e este celular, fixo na tela, segue a vaga da cena atual. Entre uma cena e outra ele viaja de uma vaga
@@ -18,12 +18,16 @@ const limitar = (v) => Math.min(1, Math.max(0, v));
 const misturar = (a, b, t) => a + (b - a) * t;
 
 function Viajante() {
+  const { idioma, t } = useIdioma();
+  const decisoes = t.decisoes.itens;
+  const mensagem = t.whatsappMessage;
   const recorte = useRef(null);
   const caixa = useRef(null);
   const frente = useRef(null);
   const verso = useRef(null);
   const tela = useRef(null);
   const entalhe = useRef(null);
+  const atualizarRef = useRef(null);
   const t1 = useMotionValue(0); // abertura → decisões
   const t2 = useMotionValue(0); // decisões → card do portfólio
   const giro = useMotionValue(0);
@@ -45,7 +49,7 @@ function Viajante() {
   const cx = useTransform(pd, PASSOS, cursorX, mover);
   const cy = useTransform(pd, PASSOS, cursorY, mover);
   const conversaY = useTransform(pd, [0.69, 0.81], ['100%', '0%']);
-  const letras = useTransform(pd, [0.8, 0.92], [0, WHATSAPP_MESSAGE.length]);
+  const progressoTexto = useTransform(pd, [0.8, 0.92], [0, 1]);
   // A página inicial fica por cima na abertura e quando o celular chega ao card; troca na metade da volta (de costas).
   const vitrine = useTransform(() => (t1.get() < 0.5 || t2.get() >= 0.5 ? 1 : 0));
   const cursor = useTransform(() => Math.min(limitar((t1.get() - 0.85) / 0.15), 1 - limitar(t2.get() / 0.12)));
@@ -106,6 +110,7 @@ function Viajante() {
       t2.set(p2);
     };
 
+    atualizarRef.current = atualizar;
     const agendar = () => frame.postRender(atualizar); // depois que as vagas receberam o transform do quadro
     agendar();
     const obs = new ResizeObserver(agendar);
@@ -113,12 +118,19 @@ function Viajante() {
     window.addEventListener('resize', agendar);
     const sair = scrollY.on('change', agendar);
     return () => {
+      atualizarRef.current = null;
       obs.disconnect();
       window.removeEventListener('resize', agendar);
       sair();
       if (viagem.card.current) viagem.card.current.style.visibility = '';
     };
   }, [scrollY, giro, t1, t2]);
+
+  useEffect(() => {
+    if (atualizarRef.current) {
+      frame.postRender(atualizarRef.current);
+    }
+  }, [idioma]);
 
   return (
     <div ref={recorte} aria-hidden="true" className="pointer-events-none fixed inset-0 z-20">
@@ -135,7 +147,7 @@ function Viajante() {
               >
                 <motion.img src="/telas/caepro-fita.jpg" alt="" width="382" height="2532" style={{ y: yFita }} className="absolute inset-x-0 top-0 w-full" />
                 <motion.div style={{ y: conversaY }} className="absolute inset-0">
-                  <Conversa letras={letras} />
+                  <Conversa progresso={progressoTexto} mensagem={mensagem} />
                 </motion.div>
                 <motion.img src="/telas/caepro-mob.jpg" alt="" width="390" height="844" style={{ opacity: vitrine }} className="absolute inset-0 size-full object-cover object-top" />
               </div>
@@ -181,11 +193,20 @@ function Cursor({ marca, acima }) {
   );
 }
 
-// A conversa que abre no fim: a mensagem real do nosso WhatsApp (config.js), digitada pela rolagem.
-function Conversa({ letras }) {
-  const [texto, setTexto] = useState('');
-  useMotionValueEvent(letras, 'change', (v) => setTexto(WHATSAPP_MESSAGE.slice(0, Math.round(v))));
-  const completa = texto.length === WHATSAPP_MESSAGE.length;
+// A conversa que abre no fim: a mensagem real do nosso WhatsApp, digitada pela rolagem.
+function Conversa({ progresso, mensagem }) {
+  const [texto, setTexto] = useState(() => mensagem.slice(0, Math.round(progresso.get() * mensagem.length)));
+
+  useEffect(() => {
+    setTexto(mensagem.slice(0, Math.round(progresso.get() * mensagem.length)));
+  }, [mensagem, progresso]);
+
+  useMotionValueEvent(progresso, 'change', (v) => {
+    setTexto(mensagem.slice(0, Math.round(v * mensagem.length)));
+  });
+
+  const completa = texto.length === mensagem.length;
+
   return (
     <div className="flex h-full flex-col bg-sd-pedra">
       <div className="flex items-center gap-2 bg-sd-tinta px-3 pb-3 pt-9 sm:gap-2.5 sm:px-4 text-white">
@@ -201,7 +222,7 @@ function Conversa({ letras }) {
             transition={{ duration: 0.2, ease: entrar }}
             className="max-w-[85%] origin-bottom-right self-end rounded-[14px] rounded-br-[4px] bg-sd-esmeralda px-2.5 py-1.5 font-body text-[11px] leading-snug sm:px-3 sm:py-2 sm:text-[13px] text-white"
           >
-            {WHATSAPP_MESSAGE}
+            {mensagem}
           </motion.span>
         )}
       </div>
