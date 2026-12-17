@@ -2,7 +2,8 @@
   "trailingSlash": false,
   "rewrites": [
     { "source": "/en", "destination": "/en/index.html" },
-    { "source": "/en/", "destination": "/en/index.html" }
+    { "source": "/en/", "destination": "/en/index.html" },
+    { "source": "/quanto-custa-um-site", "destination": "/quanto-custa-um-site.html" }
   ],
   "headers": [
     {

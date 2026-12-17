@@ -45,6 +45,7 @@ export const DICIONARIO = {
       colNavegue: 'Navegue',
       colContato: 'Fale com a gente',
       copyright: '© 2026 Sobral Digital · Sites e landing pages para negócios locais.',
+      precos: { rotulo: 'Quanto custa um site', href: '/quanto-custa-um-site' },
       privacidade: { rotulo: 'Privacidade', href: '/privacidade.html' },
       termos: { rotulo: 'Termos', href: '/termos-de-servico.html' },
     },

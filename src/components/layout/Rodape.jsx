@@ -37,6 +37,11 @@ export function Rodape() {
         <span>{t.rodape.copyright}</span>
         <span className="flex flex-wrap items-center gap-4">
           <SeletorIdioma />
+          {t.rodape.precos && (
+            <a href={t.rodape.precos.href} className="inline-flex min-h-11 items-center hover:text-sd-esmeralda hover:underline">
+              {t.rodape.precos.rotulo}
+            </a>
+          )}
           <a href={t.rodape.privacidade.href} className="inline-flex min-h-11 items-center hover:text-sd-esmeralda hover:underline">
             {t.rodape.privacidade.rotulo}
           </a>
