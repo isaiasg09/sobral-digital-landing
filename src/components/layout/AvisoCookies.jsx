@@ -25,6 +25,10 @@ export function AvisoCookies({ onEscolha }) {
       // Navegação privada sem storage: segue apenas na sessão atual.
     }
     setDecidido(true);
+    // gtag vem do snippet do GTM no index.html (Consent Mode: começa negado).
+    window.gtag?.('consent', 'update', {
+      analytics_storage: valor === 'accepted' ? 'granted' : 'denied',
+    });
     onEscolha(valor === 'accepted');
   }
 

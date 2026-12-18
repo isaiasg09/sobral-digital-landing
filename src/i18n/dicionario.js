@@ -52,7 +52,7 @@ export const DICIONARIO = {
     cookies: {
       aria: 'Preferências de privacidade',
       textoAntes:
-        'Usamos métricas anônimas de acesso para melhorar o site, sem cookies de rastreamento. Veja a ',
+        'Usamos o Google Analytics para entender como o site é usado. Os cookies de análise só são gravados se você aceitar. Veja a ',
       textoLink: 'Política de Privacidade',
       hrefLink: '/privacidade.html',
       textoDepois: '.',
@@ -278,7 +278,7 @@ export const DICIONARIO = {
     cookies: {
       aria: 'Privacy preferences',
       textoAntes:
-        'We use anonymous traffic metrics to improve the site, with no tracking cookies. Read our ',
+        'We use Google Analytics to understand how the site is used. Analytics cookies are only set if you accept. Read our ',
       textoLink: 'Privacy Policy',
       hrefLink: '/en/privacy.html',
       textoDepois: '.',

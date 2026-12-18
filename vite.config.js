@@ -9,6 +9,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const URLS_LIMPAS = {
   '/quanto-custa-um-site': '/quanto-custa-um-site.html',
   '/site-para-dentista': '/site-para-dentista.html',
+  '/site-para-barbearia': '/site-para-barbearia.html',
 };
 
 function reescreverUrlsLimpas(req, _res, next) {

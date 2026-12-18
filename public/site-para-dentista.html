@@ -68,7 +68,10 @@
       .topo-cta { margin-top: 20px; }
       footer { padding: 24px 0 40px; border-top: 1px solid #DDE0D8; color: #4B5563; font-size: .9rem; }
     </style>
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+    var sdOk=false;try{sdOk=localStorage.getItem('sd_consent')==='accepted';}catch(e){}
+    gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:sdOk?'granted':'denied'});
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
     j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
