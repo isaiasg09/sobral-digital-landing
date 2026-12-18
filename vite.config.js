@@ -10,6 +10,7 @@ const URLS_LIMPAS = {
   '/quanto-custa-um-site': '/quanto-custa-um-site.html',
   '/site-para-dentista': '/site-para-dentista.html',
   '/site-para-barbearia': '/site-para-barbearia.html',
+  '/como-colocar-empresa-no-google-maps': '/como-colocar-empresa-no-google-maps.html',
 };
 
 function reescreverUrlsLimpas(req, _res, next) {
