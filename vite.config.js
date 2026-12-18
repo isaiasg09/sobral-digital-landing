@@ -6,7 +6,10 @@ import react from '@vitejs/plugin-react';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
 // Espelha os rewrites de URL limpa do vercel.json no dev e no preview locais.
-const URLS_LIMPAS = { '/quanto-custa-um-site': '/quanto-custa-um-site.html' };
+const URLS_LIMPAS = {
+  '/quanto-custa-um-site': '/quanto-custa-um-site.html',
+  '/site-para-dentista': '/site-para-dentista.html',
+};
 
 function reescreverUrlsLimpas(req, _res, next) {
   const [caminho, busca = ''] = req.url.split('?');

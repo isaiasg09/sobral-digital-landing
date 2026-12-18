@@ -3,7 +3,8 @@
   "rewrites": [
     { "source": "/en", "destination": "/en/index.html" },
     { "source": "/en/", "destination": "/en/index.html" },
-    { "source": "/quanto-custa-um-site", "destination": "/quanto-custa-um-site.html" }
+    { "source": "/quanto-custa-um-site", "destination": "/quanto-custa-um-site.html" },
+    { "source": "/site-para-dentista", "destination": "/site-para-dentista.html" }
   ],
   "headers": [
     {
