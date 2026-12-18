@@ -6,7 +6,8 @@
     { "source": "/quanto-custa-um-site", "destination": "/quanto-custa-um-site.html" },
     { "source": "/site-para-dentista", "destination": "/site-para-dentista.html" },
     { "source": "/site-para-barbearia", "destination": "/site-para-barbearia.html" },
-    { "source": "/como-colocar-empresa-no-google-maps", "destination": "/como-colocar-empresa-no-google-maps.html" }
+    { "source": "/como-colocar-empresa-no-google-maps", "destination": "/como-colocar-empresa-no-google-maps.html" },
+    { "source": "/quanto-custa-uma-landing-page", "destination": "/quanto-custa-uma-landing-page.html" }
   ],
   "headers": [
     {
