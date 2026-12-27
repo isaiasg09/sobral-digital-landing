@@ -53,6 +53,7 @@ export function Portfolio() {
           <span className="text-sd-esmeralda">{t.portfolio.h2Destaque}</span>
           {t.portfolio.h2Depois}
         </h2>
+        {t.portfolio.h3 && <h3 className="font-display text-sd-h4">{t.portfolio.h3}</h3>}
         <p className={textoApoio}>
           {sub.prefixo}
           <Revela id="caepro" nicho="cafe" {...nichos}>{sub.cafe}</Revela>

@@ -5,7 +5,7 @@ export const config = {
 };
 
 const BOT_UA_REGEX =
-  /googlebot|bingbot|yandex|baiduspider|duckduckbot|slurp|facebot|facebookexternalhit|twitterbot|linkedinbot|whatsapp|applebot|oai-searchbot|gptbot|claudebot|perplexitybot/i;
+  /googlebot|google-inspectiontool|bingbot|yandex|baiduspider|duckduckbot|slurp|facebot|facebookexternalhit|twitterbot|linkedinbot|whatsapp|applebot|oai-searchbot|gptbot|claudebot|perplexitybot/i;
 
 const COOKIE_LOCALE_REGEX = /(?:^|;\s*)sd_locale=(pt|en)(?:;|$)/;
 
