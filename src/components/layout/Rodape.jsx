@@ -33,15 +33,23 @@ export function Rodape() {
           </ul>
         </div>
       </div>
+      {t.rodape.paginas && (
+        <nav aria-label={t.rodape.paginasAria} className="mx-auto max-w-[1200px] px-5 pb-3 sm:px-8 lg:px-10">
+          <ul className="flex flex-wrap gap-x-5 font-body text-sm font-medium text-sd-cinza">
+            {t.rodape.paginas.map((p) => (
+              <li key={p.href}>
+                <a href={p.href} className="inline-flex min-h-11 items-center hover:text-sd-esmeralda hover:underline">
+                  {p.rotulo}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
       <div className="mx-auto flex max-w-[1200px] flex-col justify-between gap-2 border-t border-sd-linha px-5 pb-6 pt-5 font-body text-sm font-medium text-sd-cinza sm:flex-row sm:items-center sm:px-8 lg:px-10">
         <span>{t.rodape.copyright}</span>
         <span className="flex flex-wrap items-center gap-4">
           <SeletorIdioma />
-          {t.rodape.precos && (
-            <a href={t.rodape.precos.href} className="inline-flex min-h-11 items-center hover:text-sd-esmeralda hover:underline">
-              {t.rodape.precos.rotulo}
-            </a>
-          )}
           <a href={t.rodape.privacidade.href} className="inline-flex min-h-11 items-center hover:text-sd-esmeralda hover:underline">
             {t.rodape.privacidade.rotulo}
           </a>
