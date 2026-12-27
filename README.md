@@ -26,7 +26,7 @@ npm run dev
 | `src/i18n/dicionario.js` | Textos da home nos dois idiomas |
 | `src/config.js` | Links de WhatsApp e Instagram |
 | `src/styles/tokens.css` | Cores e medidas da marca |
-| `public/` | Páginas em HTML puro, imagens, `robots.txt` e `sitemap.xml` |
+| `public/` | Páginas em HTML puro, imagens, fontes (`fontes.css` e `fontes/`), `robots.txt` e `sitemap.xml` |
 | `middleware.js` | Escolhe o idioma da home: segue a escolha da pessoa e, sem ela, leva quem está fora do Brasil para `/en` |
 | `vercel.json` | Endereços das páginas e cabeçalhos de segurança |
 
