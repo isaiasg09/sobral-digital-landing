@@ -1,37 +1,43 @@
-# Sobral Digital · LAB (variante experimental)
+# Sobral Digital
 
-Teste de motion e storytelling, criado em 2026-12-03 a partir de `../sobral-digital-landing` (a versão aprovada, que não muda por causa disto). Ia ao ar pela branch `landing-motion` (2026-12-04).
+Site da Sobral Digital, que faz sites e landing pages para negócios locais: [sobraldigital.com.br](https://sobraldigital.com.br).
 
-Rodar: `npm run dev -- --port 5181` (ou a configuração `lab` em `.claude/launch.json`).
+## Tecnologias
 
-## A história
-1. **Abertura** (`Abertura.jsx`): a página começa no escuro ("Apagada, ninguém vê."). Rolando, a tela do celular acende com o L8 e a luz se espalha em pixels a partir dele (canvas, borda em Verde Aceso). O título "Tire seu negócio do escuro." sobe das máscaras e o celular vai para o lado. O interruptor leva a rolagem até o ponto aceso, devagar (4 s), para dar tempo de ver a luz se espalhar.
-2. **Decisões** (`Decisoes.jsx`): o mesmo celular da abertura chega dando uma volta e "rola" um projeto de estudo real (Café & Prosa) em três telas; o cursor "Sobral Digital" aponta cada decisão; na quarta, abre a conversa com a mensagem real do `config.js`. O texto e a legenda entram quando o celular termina de chegar.
-3. **Portfólio**: o celular dá outra volta e encaixa no card do Café & Prosa. As palavras do subtítulo mostram o print ao passar o mouse e acendem os cards daquele nicho (o clique deixa acesos).
+React 18, Vite, Tailwind CSS, Motion (animações) e Lenis (rolagem suave). Hospedado na Vercel.
 
-Um celular só (`CelularViajante.jsx`): fixo na tela, segue as vagas vazias de cada cena (`lib/viagem.js`) e viaja de uma à outra; de costas, a tela troca sem aparecer.
-4. **Processo em disco** (`ProcessoDisco.jsx`): 01–04 giram num arco; a etapa ativa para no ponteiro.
-5. Dúvidas, diagnóstico e rodapé iguais aos da versão aprovada.
+## Rodar localmente
 
-Movimento reduzido: tudo parado (hero aceso, decisões em cards, processo em grade) e sem Lenis.
+Precisa do Node.js 22 ou mais novo.
 
-## Regras quebradas com OK do fundador (2026-12-03)
-Skills fora do `SKILLS.md`; rolagem que controla cenas; página que começa escura; L8 disparado pela rolagem; bibliotecas novas (`motion` no lugar de `framer-motion`, `lenis`).
+```bash
+npm install
+npm run dev
+```
 
-## Skills e ferramentas usadas (para repetir em outros projetos)
-- `motion-animate` (Motion para React: `useScroll`, `useTransform`, `MotionConfig reducedMotion`): todas as cenas.
-- MCP do Motion (`search-motion-docs`): consulta da API antes de escrever.
-- `framer-motion`: princípios de animação (antecipação, arco, tempo).
-- `design-taste-frontend`: crítica de layout e composição.
-- `review-animations` (padrões do Emil Kowalski): revisão final; curvas `cubic-bezier(.77,0,.175,1)` para mover e `cubic-bezier(.23,1,.32,1)` para entrar.
-- Lenis (rolagem suave) e Playwright (prints das referências e testes).
+`npm run build` gera a versão final em `dist/`, e `npm run preview` serve essa versão no computador, para conferir.
 
-## Referências
-sbwebdesign.ch (decisões), andrew.cards (celular que conduz), miscstudio.nl (escuro → claro em pixels, disco do processo), nitehawk.co e designup.io (capítulos contínuos), Codrops Inline Hover Reveals e Text Character Animations.
+## Estrutura
 
-## Arquivos
-- `public/telas/caepro-fita.jpg`: três telas do site Café & Prosa no celular (início, cardápio, pedido), capturadas em 2026-12-03. A faixa de um depoimento no topo da terceira tela foi coberta e o telefone ficou fora do corte.
+| Caminho | O que tem |
+| --- | --- |
+| `index.html`, `en/index.html` | Entradas da home em português (`/`) e em inglês (`/en`) |
+| `src/components/` | Seções, layout e componentes da home |
+| `src/i18n/dicionario.js` | Textos da home nos dois idiomas |
+| `src/config.js` | Links de WhatsApp e Instagram |
+| `src/styles/tokens.css` | Cores e medidas da marca |
+| `public/` | Páginas em HTML puro, imagens, `robots.txt` e `sitemap.xml` |
+| `middleware.js` | Escolhe o idioma da home: segue a escolha da pessoa e, sem ela, leva quem está fora do Brasil para `/en` |
+| `vercel.json` | Endereços das páginas e cabeçalhos de segurança |
 
-## Pendências
-- JS: 116 KB gzip (a aprovada tem 53). Dá para reduzir com `LazyMotion`.
-- `prefers-reduced-motion` testado; leitor de tela e Safari no iPhone, não.
+## Criar uma página
+
+1. Crie o arquivo `public/nome-da-pagina.html`.
+2. Adicione o endereço em `vercel.json` e, para funcionar no ambiente local, em `vite.config.js`.
+3. Inclua a página em `public/sitemap.xml`.
+
+O título e a descrição da home ficam no HTML e em `src/i18n/dicionario.js`. Ao mudar um, mude o outro.
+
+## Acessibilidade
+
+Para quem prefere menos movimento no sistema, a home aparece sem as animações de rolagem.
